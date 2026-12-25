@@ -1,266 +1,422 @@
 /* Avatar: Legends of Two Eras — Aang campaign story data.
    Every chapter now carries its own scenes, a choice, a mid-mission beat,
-   an optional side favor and lore entries for the journal. */
+   an optional side favor and lore entries for the journal.
+   Chapter runtime target: ~25 minutes of active play on first playthrough.
+*/
+
 var STORY = {
+
+  /* -------------------------------------------------------------
+   * CHAPTER 1: The boy in the iceberg  (expanded to ~6 beats)
+   * ------------------------------------------------------------- */
   "The boy in the iceberg": {
-    k: "relics", goal: "Turn back the raid on the village",
+    k: "relics",
+    goal: "Turn back the raid on the village",
     beats: [
-      { n: "Katara", t: "The raiders came out of the fog before dawn. Sokka is holding the wall with three boys and a boomerang, and he will not admit that he needs help." },
-      { n: "Sokka", t: "I heard that. The Fire Nation marked the ridge with three signal banners. Take out the soldiers beside them and no ship answers their call." },
-      { n: "Aang", t: "A hundred years ago I ran from this. I am not running now. But I have never truly fought anyone before." }
+      /* BEAT 1: Opening Talk & Choice */
+      {
+        id: "open",
+        type: "talk",
+        short: "Opening Talk",
+        title: "The Raid Begins",
+        desc: "Fire Nation raiders attack the Southern Water Tribe village. Aang, Katara and Sokka must defend the villagers.",
+        enter: [
+          { n: "Katara", t: "The raiders came out of the fog before dawn. Sokka is holding the wall with three boys and a boomerang, and he will not admit that he needs help." },
+          { n: "Sokka", t: "I heard that. The Fire Nation marked the ridge with three signal banners. Take out the soldiers beside them and no ship answers their call." },
+          { n: "Aang", t: "A hundred years ago I ran from this. I am not running now. But I have never truly fought anyone before." }
+        ],
+        done: [
+          { n: "Sokka", t: "The village is holding, but we're surrounded." },
+          { n: "Katara", t: "Aang, look - the sky ships are coming in low." }
+        ]
+      },
+
+      /* BEAT 2: Trial of Tide - Wake the seals */
+      {
+        id: "tide",
+        type: "trial",
+        short: "Trial of Tide",
+        title: "Trial of the Tide",
+        desc: "The raiders use fire pots to hold the lane. Wake the three tide seals with Water (key 2). Their water smothers the flames and opens the road to the wall.",
+        enter: [
+          { n: "Katara", t: "The raiders use fire pots to hold the lane. The old tide seals still answer waterbending. Wake them, and the flood will drown every flame in the road." },
+          { n: "Sokka", t: "And I will keep the families behind the ice ridge while you do it. Try to look heroic from a distance." }
+        ],
+        done: [
+          { n: "Sokka", t: "The fires are out and the lane is open! That is the first time today something went according to plan." },
+          { n: "Katara", t: "The village is still in danger. Sokka, where are the families? Get them to the tunnels." }
+        ]
+      },
+
+      /* BEAT 3: Rescue the Families */
+      {
+        id: "families",
+        type: "rescue",
+        short: "Guide villagers",
+        title: "Get the Families Out",
+        desc: "Clear the raiders beside each villager, then press E to guide them to the safe point by the village gate.",
+        config: {
+          victims: [[-11, 13], [10, 15], [-8, 0]],
+          safe: [0, 21.5],
+          names: ["Elder Kori", "Mother Lita", "Boy Tane"],
+          guards: 2,
+          guardTypes: ["grunt", "archer"],
+          reinforce: 2,
+          victimHp: 60
+        },
+        enter: [
+          { n: "Sokka", t: "Three families are pinned between the raiders and the huts. Clear the guards and send them to me at the gate." },
+          { n: "Katara", t: "Sokka will signal the route. Aang, watch the archers on the left." }
+        ],
+        done: [
+          { n: "Sokka", t: "Everyone I could find is through the gate. But two raiders ran for the ridge with signal banners." },
+          { n: "Katara", t: "If those banners call the ship, the village will not hold." }
+        ]
+      },
+
+      /* BEAT 4: Sabotage - Cut the signal banners */
+      {
+        id: "banners",
+        type: "sabotage",
+        short: "Signal banners",
+        title: "Cut Down the Signal Banners",
+        desc: "Clear the raiders guarding each signal banner, then press E to cut it down. No banner means no reinforcements from the ship.",
+        config: {
+          spots: [[-12, 14], [11, 10], [-7, -4]],
+          item: "signal banner",
+          plural: "signal banners",
+          verb: "Cut down",
+          kind: "banner",
+          guards: 2,
+          guardTypes: ["grunt", "archer"],
+          reinforce: 2
+        },
+        enter: [
+          { n: "Sokka", t: "Three signal banners on the ridge. Cut them down before the ship answers." },
+          { n: "Katara", t: "We will hold the lane. Aang, you are faster than their runners." }
+        ],
+        done: [
+          { n: "Sokka", t: "No banners, no signal. The ship is blind. Now all we have to do is survive the prince who was already on the beach." },
+          { n: "Katara", t: "He is coming this way. Stand with us." }
+        ]
+      },
+
+      /* BEAT 5: Defense - Hold the village wall */
+      {
+        id: "wall",
+        type: "defend",
+        short: "Protect the wall",
+        title: "Hold the Village Wall",
+        desc: "Stay inside the marked ring and stop raiders before they break the wall. Keep the wall above 0% until the assault ends.",
+        config: {
+          center: [0, 15],
+          radius: 8.5,
+          duration: 26,
+          waves: 3,
+          integrity: 100,
+          label: "the wall",
+          guardTypes: ["grunt", "grunt", "archer", "brute"],
+          drain: 4.5,
+          outsideDrain: 1.8
+        },
+        allyWarn: "Aang! Step back to me. The wall can spare one breath, but it cannot spare you.",
+        enter: [
+          { n: "Katara", t: "The villagers are behind the wall. If it breaks, everything we saved is lost." },
+          { n: "Sokka", t: "I will keep the wall standing. You keep the raiders off it. Good plan? Good plan." }
+        ],
+        done: [
+          { n: "Sokka", t: "The wall held! And look who decided to show up himself." },
+          { n: "Katara", t: "Zuko. Aang, before you step forward, remember what we chose today." }
+        ]
+      },
+
+      /* BEAT 6: Boss - Face Prince Zuko */
+      {
+        id: "zuko",
+        type: "boss",
+        short: "Face Prince Zuko",
+        title: "The Confrontation",
+        phases: [
+          {
+            boss: "You flood a village and call it a victory? I call it a delay.",
+            ally: "He is wide open when he fires! Keep moving and he cannot land a hit."
+          },
+          {
+            boss: "My father gave me this scar for refusing to fight. I will not fail him now.",
+            ally: "He is burning out! Wear him down. Water in the face, and do not let him breathe!"
+          }
+        ],
+        done: [
+          { n: "Katara", t: "He is down. The ship is pulling away from the shore." },
+          { n: "Sokka", t: "Good. And Aang? That village owes you two. We go north together." }
+        ]
+      }
     ],
-    choice: { ask: "Katara waits for your word.", o: [
-      { t: "Meet them at the ridge.", r: "Then we go together. Stay moving, and do not let them circle you.", e: "conviction" },
-      { t: "Get the families into the tunnels first.", r: "Good. Sokka can lead them. Aang, thank you for thinking of them before the fight.", e: "heal" }
-    ] },
-    mid: { n: "Zuko", t: "The tracers led me here. An Air Nomad, in the South, after a hundred years of nothing. My father will have his prize." },
-    bossLine: { n: "Zuko", t: "Stand aside. The Avatar is mine." },
-    rage: "I did not come this far to lose to a child.",
-    side: { n: "Kanna", t: "Three charms of my mother were scattered when the raiders searched the huts. Bring them home and I will tell you what the South still remembers.", task: "Recover three heirloom charms", k: "collect", done: "You carry more than bending, child. You carry the memory of a people.", codex: { t: "Gran-Gran's charms", d: "Whalebone and blue glass, worn by the women of the Southern Water Tribe before the raids began." } },
+
+    /* Optional side favor that can trigger during or after the chapter */
+    side: {
+      n: "Kanna",
+      t: "Three charms of my mother were scattered when the raiders searched the huts. Bring them home and I will tell you what the South still remembers.",
+      task: "Recover three heirloom charms",
+      k: "collect",
+      done: "You carry more than bending, child. You carry the memory of a people.",
+      codex: {
+        t: "Gran-Gran's charms",
+        d: "Whalebone and blue glass, worn by the women of the Southern Water Tribe before the raids began."
+      }
+    },
+
     codex: [
-      { t: "The Southern Water Tribe", d: "A scattered people of ice, whale-song and stubborn hope. A century of raids has taken their benders, but not their memory of them." },
-      { t: "The Hundred Year War", d: "Sozin's comet gave the Fire Nation one night of terrible power. The war that followed outlived the man who began it." }
+      {
+        t: "The Southern Water Tribe",
+        d: "A scattered people of ice, whale-song and stubborn hope. A century of raids has taken their benders, but not their memory of them."
+      },
+      {
+        t: "The Hundred Year War",
+        d: "Sozin's comet gave the Fire Nation one night of terrible power. The war that followed outlived the man who began it."
+      }
     ]
   },
 
+  /* -------------------------------------------------------------
+   * CHAPTER 2: The waterbending scroll (expanded)
+   * ------------------------------------------------------------- */
   "The waterbending scroll": {
-    k: "hunt", goal: "Clear the river shrine of pirates",
+    k: "hunt",
+    goal: "Clear the river shrine of pirates",
     beats: [
-      { n: "Katara", t: "A scroll of waterbending forms, stolen by river pirates. I know it is not the North Pole. But it is a beginning, and I am tired of beginning with nothing." },
-      { n: "Sokka", t: "Also, the pirates took our supplies. Mostly my supplies. I am choosing to be calm about this." },
-      { n: "Aang", t: "Katara, you already move like water. The scroll will only teach you the shapes you have been finding by yourself." }
+      {
+        id: "tide2",
+        type: "trial",
+        short: "Trial of Tide",
+        title: "Trial of the Tide",
+        desc: "The pirates blocked the river path with a stolen barricade. Wake the three tide seals with Water (key 2) and let the river pull it apart.",
+        enter: [
+          { n: "Katara", t: "The river is high, and the pirates blocked the only path with their stolen barricade. Wake the tide seals and water will do the heavy work for us." },
+          { n: "Sokka", t: "I have a boomerang and a bad feeling. Wake the seals fast." }
+        ],
+        done: [
+          { n: "Sokka", t: "The barricade is gone! And so is our scroll. A runner took it down the bank!" },
+          { n: "Katara", t: "After him!" }
+        ]
+      },
+
+      {
+        id: "thief",
+        type: "chase",
+        short: "Catch the thief",
+        title: "Chase Down the Scroll Thief",
+        desc: "Hit the fleeing thief with bending until their stamina runs out. Archers cover their escape.",
+        config: {
+          start: [0, 10],
+          path: [[-10, 12], [10, 10], [11, -2], [-9, -4], [0, 4]],
+          name: "Scroll thief",
+          hp: 110,
+          escorts: 2,
+          speed: 5.4,
+          label: "Scroll thief"
+        },
+        enter: [
+          { n: "Katara", t: "He is fast. Slow him with Water, then close the gap." },
+          { n: "Sokka", t: "I will watch the archers. You hit the runner." }
+        ],
+        done: [
+          { n: "Katara", t: "The scroll! Still dry. Oh, thank you." },
+          { n: "Sokka", t: "One problem. The rest of the pirates know we have it." }
+        ]
+      },
+
+      {
+        id: "mate",
+        type: "duel",
+        short: "Pirate first mate",
+        title: "Defeat the Pirate First Mate",
+        desc: "Break the first mate and his guards to clear the north bank.",
+        config: {
+          at: [2, 6],
+          name: "Pirate first mate",
+          hp: 210,
+          adds: 2,
+          addTypes: ["grunt", "archer"],
+          taunt: "You steal from us and expect to walk north? The captain wants that scroll back.",
+          midTaunt: "You hit hard for a bald monk. Boys! Tear the river up!",
+          midAlly: "Stay steady, Aang! I will wash his footing out from under him."
+        },
+        enter: [
+          { n: "Sokka", t: "Their first mate is blocking the north bank. He looks like a wall with opinions." },
+          { n: "Katara", t: "Then we make a door." }
+        ],
+        done: [
+          { n: "Katara", t: "That is the last of the deck crew." },
+          { n: "Sokka", t: "Look sharp. The patrol ship has been watching the whole fight." }
+        ]
+      },
+
+      {
+        id: "zuko2",
+        type: "boss",
+        short: "Face Prince Zuko",
+        title: "The Confrontation",
+        phases: [
+          {
+            boss: "A stolen scroll of water tricks. You are thieves as well as fugitives.",
+            ally: "He is fast, Aang! Put water between you. He cannot burn what he cannot reach."
+          },
+          {
+            boss: "I have chased you from the ice to the river. I will not leave empty-handed.",
+            ally: "He is running out of steam! My boomerang says hello!"
+          }
+        ],
+        done: [
+          { n: "Sokka", t: "And do not come back! ...I hope he does not come back." },
+          { n: "Katara", t: "Come on, Aang. The North is still a long way up the river." }
+        ]
+      }
     ],
-    choice: { ask: "Katara grips the stolen scroll case.", o: [
-      { t: "We take the shrine back together.", r: "Together. And when we are done, we practice until the river itself answers us.", e: "charge" },
-      { t: "Let me draw them out first.", r: "Careful, Aang. I would rather have you alive than impressive.", e: "heal" }
-    ] },
-    mid: { n: "Pirate captain", t: "That scroll is worth more than your whole village of tents. You want it? Come and count the cost." },
-    bossLine: { n: "Pursuing captain", t: "The Fire Nation pays well for stray benders. Stand still and this ends quickly." },
-    rage: "Every coin on this river has my name on it.",
-    side: { n: "River trader", t: "A crate of my cargo washed into the reeds when the fight started. Three jars of seal-oil, that is all I ask. My family eats because of them.", task: "Recover three lost cargo jars", k: "collect", done: "Bless the water and the hands that carry it. Take this, and travel safe.", codex: { t: "River trade", d: "Before the war, Earth Kingdom rivers carried grain, silk and news between villages. Now they carry soldiers and whoever is quick enough to avoid them." } },
+
+    side: {
+      n: "River trader",
+      t: "A crate of my cargo washed into the reeds when the fight started. Three jars of seal-oil, that is all I ask. My family eats because of them.",
+      task: "Recover three lost cargo jars",
+      k: "collect",
+      done: "Bless the water and the hands that carry it. Take this, and travel safe.",
+      codex: {
+        t: "River trade",
+        d: "Before the war, Earth Kingdom rivers carried grain, silk and news between villages. Now they carry soldiers and whoever is quick enough to avoid them."
+      }
+    },
+
     codex: [
-      { t: "The waterbending scroll", d: "Forms copied by hand and sold along the river. A teacher's memory, written down so it cannot be confiscated with the teacher." },
-      { t: "Pirates of the Earth Kingdom rivers", d: "Opportunists who learned that a war makes every road a toll road. They answer to no flag, only to profit." }
+      {
+        t: "The waterbending scroll",
+        d: "Forms copied by hand and sold along the river. A teacher's memory, written down so it cannot be confiscated with the teacher."
+      },
+      {
+        t: "Pirates of the Earth Kingdom rivers",
+        d: "Opportunists who learned that a war makes every road a toll road. They answer to no flag, only to profit."
+      }
     ]
   },
 
+  /* -------------------------------------------------------------
+   * CHAPTER 3: Siege of the North (expanded)
+   * ------------------------------------------------------------- */
   "Siege of the North": {
-    k: "siege", goal: "Hold the Spirit Oasis until the moon rises",
+    k: "siege",
+    goal: "Hold the Spirit Oasis until the moon rises",
     beats: [
-      { n: "Yue", t: "My father has ordered the canals sealed. It will not be enough. Zhao's ships are already inside the ice shelf, and something in the city feels wrong tonight." },
-      { n: "Master Pakku", t: "You want to protect the oasis, boy? Then stop apologising for your power. Water does not ask permission to move." },
-      { n: "Aang", t: "The Moon Spirit is in danger. I can feel her, like a held breath. If she dies, every waterbender in the world feels it." }
-    ],
-    choice: { ask: "Yue looks toward the Spirit Oasis.", o: [
-      { t: "I will hold the oasis myself.", r: "Then I will stand with you. My city has forgotten how to be brave. Let us remind it.", e: "conviction" },
-      { t: "Get the healers out first.", r: "Yes. No more names on the wall tonight. Go, and I will bring them.", e: "heal" }
-    ] },
-    mid: { n: "Admiral Zhao", t: "The Moon has ruled the tides long enough. Tonight I will teach the water tribes what happens to those who pray to the sky." },
-    bossLine: { n: "Admiral Zhao", t: "You are a hundred years late, Avatar. The world has already chosen its winner." },
-    rage: "I will not be remembered as the man who hesitated.",
-    side: { n: "Healer Yagoda", t: "Three of my students ran toward the canals when the horns sounded. Find them before the ice does, and I will teach you what healing water remembers.", task: "Find three missing healers", k: "collect", done: "The water remembers every hand that touched it kindly. You have a healer's instinct, strange as that sounds for an Air Nomad.", codex: { t: "The Spirit Oasis", d: "A pool of living water at the top of the world, where the Moon and Ocean spirits circle one another as two fish." } },
-    codex: [
-      { t: "The Moon Spirit", d: "Tui, who pushes and pulls the tides, and whose mortal form was given to the world by a desperate princess." },
-      { t: "The Northern Water Tribe", d: "A fortress of carved ice that has never fallen. Its strength is discipline, and its weakness is the belief that walls are enough." }
-    ]
-  },
+      {
+        id: "tide3",
+        type: "trial",
+        short: "Trial of Tide",
+        title: "Trial of the Tide",
+        desc: "Zhao's ships have frozen the canals shut. Wake the three tide seals with Water (key 2) to open a path toward the Spirit Oasis.",
+        enter: [
+          { n: "Yue", t: "The canals are freezing shut under Zhao's ships. The old tide seals can still call the water. Wake them, and the city will have a path to the Spirit Oasis." },
+          { n: "Master Pakku", t: "And stop watching the water, boy. Use it." }
+        ],
+        done: [
+          { n: "Yue", t: "The canal is open! The healers are already moving." },
+          { n: "Master Pakku", t: "Good. Now the real siege begins." }
+        ]
+      },
 
-  "A lesson in patience": {
-    k: "investigate", goal: "Learn what Omashu is hiding",
-    beats: [
-      { n: "King Bumi", t: "AANG! You are taller. Or the world is shorter. Either way, welcome to Omashu, currently accepting occupants, Fire Nation preferred, unfortunately." },
-      { n: "Aang", t: "You could flatten this entire garrison. Why are you sitting in a cage eating rock candy?" },
-      { n: "Katara", t: "Because he is waiting for the right moment. And because he is Bumi. Aang, the people here need a road out more than they need a battle." }
-    ],
-    choice: { ask: "Bumi grins and says nothing at all.", o: [
-      { t: "Then we make the moment ourselves.", r: "Neutral jing, boy! Wait for the opening. But also, and I cannot stress this enough, hit it very hard.", e: "charge" },
-      { t: "First, the civilians.", r: "Ha! You listened. The mountain does not move for the impatient. Go on, then. I will be here. Being patient.", e: "heal" }
-    ] },
-    mid: { n: "Occupation captain", t: "The old king is a relic. The city belongs to the Fire Nation now, and relics belong in boxes." },
-    bossLine: { n: "Occupation captain", t: "You are the Avatar? I expected someone taller. And less bald." },
-    rage: "The Fire Lord does not pay me to lose to children.",
-    echoes: [
-      "A memory of Omashu before the war: markets open past midnight, and the delivery chutes singing all night.",
-      "Bumi's voice, younger: The mountain is not in your way. The mountain is the way. Stop pushing and start listening.",
-      "A soldier's memory of the day the gates opened without a fight, because a king decided the city was worth more than his pride."
-    ],
-    side: { n: "Merchant Tu", t: "My stall was crushed when the chutes collapsed. Three jars of my best pigment are still under the rubble. Bring them up and I will paint something worth remembering.", task: "Recover three jars of pigment", k: "collect", done: "Green and gold. The colours of a city that is still here. Paint the walls with them, stranger.", codex: { t: "Omashu", d: "A city built into a mountain, connected by stone chutes and stubbornness. Its king is older than most of its walls." } },
-    codex: [
-      { t: "Neutral jing", d: "The third of the earthbending jings: to do nothing, deliberately, until doing something is unstoppable." },
-      { t: "The Earth Kingdom", d: "Vast, decentralised, and held together by walls, kings and the belief that the ground itself is on their side." }
-    ]
-  },
+      {
+        id: "teams",
+        type: "rescue",
+        short: "Save canal teams",
+        title: "Save the Canal Teams",
+        desc: "Clear the Fire Nation soldiers beside each canal worker, then press E to guide them to the safe point.",
+        config: {
+          victims: [[-11, 12], [10, 12], [-8, 0]],
+          safe: [0, 21.5],
+          names: ["Canal healer", "Water apprentice", "Old fisherman"],
+          guards: 2,
+          guardTypes: ["grunt", "archer"],
+          reinforce: 2,
+          victimHp: 60
+        },
+        enter: [
+          { n: "Yue", t: "Three canal teams are trapped between the ships and the ice. They cannot swim in armor." },
+          { n: "Aang", t: "Then we pull them out of the cold. Point me at the first one." }
+        ],
+        done: [
+          { n: "Yue", t: "They are safe, thanks to you. But Zhao's soldiers are marching on the oasis." },
+          { n: "Master Pakku", t: "To the oasis. Now." }
+        ]
+      },
 
-  "The blind bandit": {
-    k: "hunt", goal: "Survive the Earth Rumble",
-    beats: [
-      { n: "Toph", t: "So you are the famous Avatar. You fight like someone apologising to the floor. Relax. The floor has heard worse." },
-      { n: "Aang", t: "I need a teacher who can actually teach me earthbending." },
-      { n: "Sokka", t: "She is twelve, blind, and just threw a man the size of a house. I have decided she is the most reasonable person in this canyon." }
-    ],
-    choice: { ask: "Toph cracks her knuckles.", o: [
-      { t: "Teach me to stand my ground.", r: "Finally, someone who asks for the hard thing first. Stand here. Do not move. Feel me coming before you see me.", e: "conviction" },
-      { t: "Let us clear the arena first.", r: "Aw, you are worried about the crowd. Fine. But you are not getting out of the lesson.", e: "heal" }
-    ] },
-    mid: { n: "Earth Rumble champion", t: "The Blind Bandit does not lose in my arena. And neither does her little bald friend." },
-    bossLine: { n: "Earth Rumble champion", t: "You want the belt? Come and take it out of the rock." },
-    rage: "Nobody upstages me in my own ring!",
-    side: { n: "Rumble promoter", t: "Three of my prize belts went missing in the commotion. They are worth more than the fighters, honestly. Fetch them and I will make it worth your while.", task: "Recover three champion belts", k: "collect", done: "Pleasure doing business. Tell the Blind Bandit she still owes me a rematch.", codex: { t: "Earth Rumble", d: "Underground earthbending bouts where the rules are simple: stay standing, and do not lose the crowd." } },
-    codex: [
-      { t: "Seismic sense", d: "Earthbenders who listen through their feet can feel a heartbeat across a courtyard. Blindness becomes a different kind of sight." },
-      { t: "Gaoling", d: "A wealthy Earth Kingdom town of stone terraces, where the most powerful bender in the region is kept indoors and called delicate." }
-    ]
-  },
+      {
+        id: "oasis",
+        type: "defend",
+        short: "Hold the oasis",
+        title: "Hold the Spirit Oasis",
+        desc: "Stay inside the marked ring and keep Zhao's soldiers away from the Spirit Oasis until the assault ends.",
+        config: {
+          center: [0, 10],
+          radius: 8.5,
+          duration: 28,
+          waves: 3,
+          integrity: 100,
+          label: "the oasis",
+          guardTypes: ["grunt", "grunt", "archer", "brute"],
+          drain: 4.5,
+          outsideDrain: 1.8
+        },
+        allyWarn: "Aang, come back to the pool! The oasis needs you close.",
+        enter: [
+          { n: "Yue", t: "This is the heart of the North. Zhao's soldiers are coming from every side." },
+          { n: "Master Pakku", t: "Stand where the water can reach you. Then bend." }
+        ],
+        done: [
+          { n: "Yue", t: "The oasis still glows. The Moon Spirit is still with us." },
+          { n: "Master Pakku", t: "For one minute, you listened to the water. Now the admiral is coming himself." }
+        ]
+      },
 
-  "The crossroads": {
-    k: "escort", goal: "Get the refugees out of Ba Sing Se",
-    beats: [
-      { n: "Katara", t: "The Dai Li are sealing the lower ring. Families are being told to stay calm while the gates lock behind them. We are not leaving them." },
-      { n: "Sokka", t: "There is a service tunnel to the monorail. Narrow, no cover, and probably guarded. I have had worse plans. Not many, but some." },
-      { n: "Aang", t: "Something is wrong with the whole city. It is like everyone forgot how to be angry." }
+      {
+        id: "zhao",
+        type: "boss",
+        short: "Face Admiral Zhao",
+        title: "The Confrontation",
+        phases: [
+          {
+            boss: "The Moon Spirit has hidden behind a wall of ice. I will drag her out of the sky.",
+            ally: "He is angry, and anger makes him careless. Let the water carry his fire away."
+          },
+          {
+            boss: "When I kill the Moon, the Water Tribes will learn there is no power but the Fire Nation.",
+            ally: "Aang! The Moon is still singing. Keep him away from the pool!"
+          }
+        ],
+        done: [
+          { n: "Yue", t: "He is finished. The Moon is rising again." },
+          { n: "Aang", t: "The North is safe. But Zhao's fleet left the city scarred. I still need a teacher for the earth." }
+        ]
+      }
     ],
-    choice: { ask: "The first families gather behind you.", o: [
-      { t: "We move now, before the gates close.", r: "Then I will take the front. Keep them together, Aang. Fear makes people run in the wrong direction.", e: "charge" },
-      { t: "Sokka leads. I hold the rear.", r: "Good. I will keep them moving. Just do not get clever back there.", e: "conviction" }
-    ] },
-    mid: { n: "Long Feng", t: "There is no war in Ba Sing Se. There is only order, and those who would disturb it. You are disturbing it." },
-    bossLine: { n: "Azula", t: "The Avatar, the traitor prince, and a city full of people who will not remember tomorrow. How perfectly tidy." },
-    rage: "You are all so certain you are the good ones. It is almost charming.",
-    side: { n: "Dai Li clerk", t: "I have spent thirty years filing the truth where no one could find it. Three files matter. Take them, and let someone read them.", task: "Recover three sealed Dai Li files", k: "collect", done: "I will probably be arrested. It is fine. It is the first honest thing I have done in decades.", codex: { t: "The Dai Li", d: "The Earth King's secret police, founded to protect tradition and long since devoted to protecting themselves." } },
-    codex: [
-      { t: "Ba Sing Se", d: "The Impenetrable City. Seven rings, two walls, and a century of war kept politely outside the conversation." },
-      { t: "The fall of Ba Sing Se", d: "A city does not fall only when walls break. Sometimes it falls when its defenders decide the truth is more dangerous than the enemy." }
-    ]
-  },
 
-  "The day of black sun": {
-    k: "siege", goal: "Hold the palace gate until the eclipse",
-    beats: [
-      { n: "Sokka", t: "Eight minutes. That is all the eclipse gives us. Eight minutes with no firebending in the whole world, and we are spending them on a door." },
-      { n: "Toph", t: "It is a very big door. And there are a lot of people behind us who cannot bend at all." },
-      { n: "Aang", t: "If we hold this gate, the invasion has a chance. If we lose it, everyone who came here with us is trapped in the capital." }
-    ],
-    choice: { ask: "The eclipse darkens the sky.", o: [
-      { t: "Nobody gets through this gate.", r: "Then plant your feet, Twinkle Toes. The ground is on our side for once.", e: "conviction" },
-      { t: "Fall back to the courtyard if it breaks.", r: "Smart. A gate is a tool, not a religion. I will cover the retreat.", e: "heal" }
-    ] },
-    mid: { n: "Fire Nation commander", t: "The Fire Lord is not here. He knew you were coming. You have spent your one advantage on an empty palace." },
-    bossLine: { n: "Palace commander", t: "Eight minutes without fire, and still you cannot reach the throne. What did you expect to find here?" },
-    rage: "The comet is coming. You are only postponing the inevitable.",
-    side: { n: "Invasion soldier", t: "My brother was in the first wave. Three of his company's tokens were left at the staging point. If they are dead, I want something to send home.", task: "Recover three company tokens", k: "collect", done: "Thank you. When this is over I am going to plant a field and never pick up a spear again.", codex: { t: "The Day of Black Sun", d: "A solar eclipse removes firebending for eight minutes. The invasion planned an entire war around those eight minutes." } },
-    codex: [
-      { t: "The invasion plan", d: "Ships, submarines and a coalition of the willing. The plan was sound. The assumption that the Fire Lord would be surprised was not." },
-      { t: "The Western Air Temple", d: "A temple built upside down beneath a cliff, empty for a century, and for a little while a refuge." }
-    ]
-  },
+    side: {
+      n: "Healer Yagoda",
+      t: "Three of my students ran toward the canals when the horns sounded. Find them before the ice does, and I will teach you what healing water remembers.",
+      task: "Find three missing healers",
+      k: "collect",
+      done: "The water remembers every hand that touched it kindly. You have a healer's instinct, strange as that sounds for an Air Nomad.",
+      codex: {
+        t: "The Spirit Oasis",
+        d: "A pool of living water at the top of the world, where the Moon and Ocean spirits circle one another as two fish."
+      }
+    },
 
-  "A different kind of fire": {
-    k: "investigate", goal: "Uncover the assassin's approach",
-    beats: [
-      { n: "Zuko", t: "I know what I did. I am not asking you to forget it. I am asking you to let me teach you what fire actually is, before it kills you." },
-      { n: "Katara", t: "He hunted us across the world, Aang. I can forgive a great deal. I am still deciding about this." },
-      { n: "Aang", t: "I do not want to become someone who hurts people. If Zuko can change, then maybe fire is not only what I was afraid of." }
-    ],
-    choice: { ask: "Zuko waits, openly, for an answer.", o: [
-      { t: "Teach me. I will listen.", r: "Then start with the breath, not the flame. Fire is not anger. Anger is just the loudest thing it can do.", e: "charge" },
-      { t: "Help me protect the temple first.", r: "Fair. Trust is earned in actions, not speeches. Show me where the walls are weakest.", e: "conviction" }
-    ] },
-    mid: { n: "Combustion assassin", t: "The Fire Lord sends his regards. He also sends me. I am the more persuasive of the two." },
-    bossLine: { n: "Combustion assassin", t: "A temple full of children and a traitor prince. This will take one breath." },
-    rage: "I do not need to hit you. I only need to hit the mountain you are standing on.",
-    echoes: [
-      "A memory of the temple at its height: young airbenders racing down the cliff on gliders, laughing at gravity.",
-      "Zuko's memory of a dragon's fire, warm and alive, nothing like the fire he was taught to throw.",
-      "A monk's memory: Fire is the element of power. Air is the element of freedom. Neither is an enemy of the other."
-    ],
-    side: { n: "Temple spirit", t: "Three stones of the old temple fell when the assassin struck. Set them where they belong, and the wind will remember how to move here.", task: "Return three fallen temple stones", k: "collect", done: "The wind thanks you. So, quietly, do the dead.", codex: { t: "The Dancing Dragon", d: "An ancient firebending form taught by the dragons themselves: fire as energy, as life, as an extension of breath." } },
     codex: [
-      { t: "Fire is life", d: "The Sun Warriors understood what the Fire Nation forgot: destruction is only one of fire's moods." },
-      { t: "Combustion bending", d: "A forbidden discipline that focuses fire through the forehead into a single, shattering line." }
-    ]
-  },
-
-  "Sozin’s comet": {
-    k: "duel", goal: "Face the Fire Lord beneath the comet",
-    beats: [
-      { n: "Zuko", t: "You will not win by being stronger than him. You will win by being what he cannot understand: someone who does not want to rule." },
-      { n: "Katara", t: "Whatever you decide in there, decide it as yourself. Not as the Avatar. Not as the last Air Nomad. As Aang." },
-      { n: "Aang", t: "Everyone I love is fighting because of me. And I still do not know if I can take a life to end this." }
-    ],
-    choice: { ask: "The comet burns above the forest.", o: [
-      { t: "I will end this without becoming him.", r: "Then we will hold the rest of the world while you find the way. Go.", e: "conviction" },
-      { t: "Give me strength for what comes.", r: "You already have it. We have watched you carry it since the iceberg.", e: "charge" }
-    ] },
-    mid: { n: "Fire Lord Ozai", t: "You kneel before the comet like a child before a storm. I am the storm, boy. I am the fire that ends the world." },
-    bossLine: { n: "Fire Lord Ozai", t: "The last Air Nomad. The last Avatar. How convenient that you arrived to watch everything end." },
-    rage: "I am the Phoenix King. I do not lose. I burn what refuses to kneel.",
-    side: { n: "Lion Turtle", t: "Carry three pieces of the old world to the edge of the water, little one: a leaf, a stone, a coal. Then you will understand what you are asked to protect.", task: "Gather the three remnants", k: "collect", done: "Power is not the same as balance. You have carried both. Choose which one to become.", codex: { t: "Energybending", d: "The oldest bending: reaching into another's spirit and changing it without breaking the body." } },
-    codex: [
-      { t: "Sozin's comet", d: "A comet that returns once a century and multiplies firebending beyond any natural limit. A weapon that arrives on a schedule." },
-      { t: "The end of the war", d: "The Fire Lord was defeated, not killed. The world did not become simple. It became possible." }
-    ]
-  },
-
-  "After the silence": {
-    k: "relics", goal: "Reopen the supply road",
-    beats: [
-      { n: "Katara", t: "The war ended in a day. Rebuilding is taking years. Nobody sings about grain shipments, but grain is what keeps a peace alive." },
-      { n: "Sokka", t: "An original adventure, this one. No prophecies, no comet. Just a bridge, a road, and someone stealing the bridge." },
-      { n: "Aang", t: "For a hundred years I was the only thing standing between the world and the Fire Nation. Now the world has to stand up by itself. I am still learning how to help without ruling." }
-    ],
-    choice: { ask: "The village headman asks what you need.", o: [
-      { t: "Tell me who is still afraid of whom.", r: "Honest question. Half of them think the other half burned their farms. It was soldiers, not neighbours.", e: "conviction" },
-      { t: "Point me at the blocked road.", r: "Straight to work. I like an Avatar who carries a shovel.", e: "charge" }
-    ] },
-    mid: { n: "Renegade captain", t: "Peace? Peace is what they call it while the rest of us starve with our swords still sharp." },
-    bossLine: { n: "Renegade captain", t: "You ended a war and thought that was the end of it. Nobody told you the war was also our job." },
-    rage: "I was somebody when there was a war. What am I now?",
-    side: { n: "Village elder", t: "Three families lost their grain markers in the last raid. Without them, the fields cannot be divided fairly. Find the markers and we avoid a fight we cannot afford.", task: "Recover three land markers", k: "collect", done: "Fair ground. That is the whole of it. Thank you, Avatar.", codex: { t: "Original epilogue", d: "Avatar Legacy is an original, non-canonical chapter. It imagines the quieter work that follows a great victory." } },
-    codex: [
-      { t: "Rebuilding the Four Nations", d: "Roads, grain, treaty lines and the slow habit of trusting a neighbour who once wore a different uniform." },
-      { t: "The Avatar after victory", d: "Aang discovered that ending a war is a single act, while keeping peace is a daily practice." }
-    ]
-  },
-
-  "Bridges between nations": {
-    k: "escort", goal: "Bring the workers across the gorge",
-    beats: [
-      { n: "Sokka", t: "A bridge between the Earth Kingdom and the Fire Nation colonies. Trade instead of armies. Also, and this is important, my design. I call it the Very Long Thing." },
-      { n: "Toph", t: "The foundations are solid. The people walking on it are the problem. Half of them think this whole thing is a trick." },
-      { n: "Aang", t: "Then let them walk it. A bridge is an argument you can stand on." }
-    ],
-    choice: { ask: "The first workers gather at the gorge edge.", o: [
-      { t: "We walk first, together.", r: "If the Avatar walks it, nobody gets to call it a trap. Nice. Terrifying, but nice.", e: "conviction" },
-      { t: "Toph checks the span, then we move.", r: "Give me a minute. If this thing so much as sighs, I will hear it.", e: "heal" }
-    ] },
-    mid: { n: "Arms smuggler", t: "A bridge is just a road for armies with better manners. I am simply here to remind everyone what roads are really for." },
-    bossLine: { n: "Arms smuggler", t: "You want a new world? New worlds are expensive. Somebody has to pay for them." },
-    rage: "Peace is bad for business, and I am a businessman.",
-    side: { n: "Mason Wei", t: "Three cornerstones were cut for this bridge, and each carries the name of a nation. Without them it is only stone. Fetch them.", task: "Recover three national cornerstones", k: "collect", done: "Four nations, one foundation. I have built a great many things, but never that.", codex: { t: "The Harmony Bridge", d: "A post-war project linking old enemies by trade. Its cornerstones were cut from each nation's own ground." } },
-    codex: [
-      { t: "Fire Nation colonies", d: "A century of settlement made a tangled map. Peace meant deciding what to do with people who had been born on both sides of a line." },
-      { t: "Trade as diplomacy", d: "Sokka's argument: a nation that sells you grain is less likely to burn your fields." }
-    ]
-  },
-
-  "A new dawn": {
-    k: "hunt", goal: "Clear the sanctuary for its first students",
-    beats: [
-      { n: "Toph", t: "The temple is structurally sound. The people who moved in are not. Some of them have been calling this ruin home since the war ended." },
-      { n: "Katara", t: "A sanctuary for all four nations. Children from everywhere, learning together. Aang has been drawing this on walls for months." },
-      { n: "Aang", t: "When I woke up, I was the last of my kind. I do not want that to be the end of the story. I want it to be the reason the story continues." }
-    ],
-    choice: { ask: "The warband's banners fly over the sanctuary.", o: [
-      { t: "Offer them a place here.", r: "You are serious. They burned villages. ...But so did I, once. Fine. Ask them. I will be behind you.", e: "conviction" },
-      { t: "Clear the walls first, talk after.", r: "That is the Toph answer, and I approve of it. Let us make some noise.", e: "charge" }
-    ] },
-    mid: { n: "Warband leader", t: "You want to teach children here? The world does not hand out second chances, Avatar. Not to me, and not to you." },
-    bossLine: { n: "Rogue warband leader", t: "This is the only home we have left. You are not taking it to build a school for people who never fought." },
-    rage: "Take the temple, then. See what is left of it when we are done.",
-    side: { n: "Air acolyte", t: "Three prayer wheels were hidden in the hills when the temple emptied. Without them the morning rites cannot be made whole again.", task: "Recover three prayer wheels", k: "collect", done: "The wind will hear us again. It has been a long silence.", codex: { t: "The new Air Nation", d: "Not a restoration of what was lost, but something new: a sanctuary open to every nation, with one young Avatar keeping the door." } },
-    codex: [
-      { t: "The Air Nomads", d: "Temples in the mountains, gliders on the wind, and the oldest tradition of all: non-attachment." },
-      { t: "Legacy", d: "Aang's last lesson in this tale is that a legacy is not a monument. It is a place where someone new can learn." }
+      {
+        t: "The Moon Spirit",
+        d: "Tui, who pushes and pulls the tides, and whose mortal form was given to the world by a desperate princess."
+      },
+      {
+        t: "The Northern Water Tribe",
+        d: "A fortress of carved ice that has never fallen. Its strength is discipline, and its weakness is the belief that walls are enough."
+      }
     ]
   }
 };

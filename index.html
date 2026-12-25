@@ -155,14 +155,17 @@ const $=id=>document.getElementById(id);
 const glyphs=['◌','≋','⬡','♨'], elementNames=['Air','Water','Earth','Fire'], elementColors=[0xd0f6ef,0x69d6ff,0xb3cb7d,0xffa15b];
 const C=(title,location,biome,ally,boss,intro,talk,outro)=>({title,location,biome,ally,boss,intro,talk,outro});
 const campaign={
- aang:[
- {name:'Water',color:'#8ddfee',glyph:'≋',chapters:[
- C('The boy in the iceberg','Southern Water Tribe','snow','Katara','Zuko’s patrol','A hundred years of war have passed. Freed from the ice by Katara and Sokka, Aang discovers that the world he remembers is gone. A Fire Nation ship approaches the village.','You don’t have to face this alone, Aang. Help us clear a path through the village. Sokka will get everyone to safety.','The village is safe for now. Aang leaves with Katara and Sokka, seeking a waterbending teacher in the North.'),
- C('The waterbending scroll','Earth Kingdom riverlands','forest','Katara','Pursuing captain','The journey north brings new friends and dangerous pursuers. Beside an Earth Kingdom river, Aang and Katara practice the movements of water while a Fire Nation patrol searches the banks.','Water is change. Don’t fight every obstacle head-on. Let’s recover our supplies and keep moving north.','With supplies recovered and another lesson learned, the companions continue toward the great ice walls of the Northern Water Tribe.'),
- C('Siege of the North','Northern Water Tribe','snow','Yue','Admiral Zhao','At the North Pole, Master Pakku’s lessons are interrupted by Zhao’s fleet. As the moon rises, Aang must protect a path to the Spirit Oasis while his friends defend the city.','The spirits are not separate from this world. Protect the oasis, Aang. Our people need the moon—and they need hope.','Zhao’s assault ends after the Moon Spirit is restored through Yue’s sacrifice. The North survives, but the war continues. Aang must now learn earthbending.')
+ aang:=[
+ {name:'Water',color:'#8ddfee',glyph:'≋',chapters: [
+   {title:'The boy in the iceberg', location:'Southern Water Tribe', ally:'Katara', boss:'Zuko', beats:3, unlocked:false, completed:false},
+   {title:'The waterbending scroll', location:'Earth Kingdom riverlands', ally:'Katara', boss:'Pursuing captain', beats:3, unlocked:false, completed:false},
+   {title:'Siege of the North', location:'Northern Water Tribe', ally:'Yue', boss:'Admiral Zhao', beats:3, unlocked:false, completed:false}
  ]},
- {name:'Earth',color:'#b7ce88',glyph:'⬡',chapters:[
- C('A lesson in patience','Omashu','earth','King Bumi','Occupation captain','Omashu has fallen under Fire Nation occupation. Aang returns to find Bumi choosing his moment rather than fighting without purpose. The next step is to find a teacher who listens to the earth.','Neutral jing, Aang! Sometimes the right move is to wait. But those civilians need a road out. Make them one.','Aang helps the townspeople escape. Trusting Bumi’s wisdom, the companions search for an earthbending teacher who can wait and listen.'),
+ {name:'Earth',color:'#b7ce88',glyph:'⬡',chapters: [
+   {title:'A lesson in patience', location:'Omashu', ally:'King Bumi', boss:'Occupation captain', beats:3, unlocked:false, completed:false},
+   {title:'The blind bandit', location:'Gaoling foothills', ally:'Toph', boss:'Earth Rumble champion', beats:3, unlocked:false, completed:false},
+   {title:'The crossroads', location:'Ba Sing Se', ally:'Katara', boss:'Azula', beats:3, unlocked:false, completed:false}
+ ]},[
  C('The blind bandit','Gaoling foothills','earth','Toph','Earth Rumble champion','In Gaoling, a young earthbending prodigy sees the world through its vibrations. Toph’s direct approach challenges everything Aang knows about moving around a problem.','Stop dancing around it, Twinkle Toes. Stand your ground. Feel where they are, then make your move.','Toph joins Team Avatar. With a new teacher and a firmer stance, Aang journeys toward Ba Sing Se and the promise of allies.'),
  C('The crossroads','Ba Sing Se','earth','Katara','Azula','Behind the walls of Ba Sing Se, the Dai Li protect secrets instead of people. Long Feng’s influence gives way to an even greater threat as Azula turns the city’s defenders against it.','The city is changing hands. We have to reach our friends before the exits close. Whatever happens, we leave together.','Ba Sing Se falls. In the crystal catacombs, Azula strikes Aang as he enters the Avatar State. Katara saves him with spirit water, and the survivors escape with the Earth Kingdom’s hope in their hands.')
  ]},
