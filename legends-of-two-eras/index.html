@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avatar · Legends of Two Eras</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2310232e'/><circle cx='50' cy='50' r='30' fill='none' stroke='%23e4c587' stroke-width='4'/><path d='M50 20c14 12 14 36 0 48-14-12-14-36 0-48z' fill='%238adeeb'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e4c587;--paper:#f0e6d1;--muted:#aebdc2;--cyan:#8adeeb;--line:rgba(225,209,165,.24)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10232e;color:var(--paper);font-family:Inter,Arial,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}button:disabled{opacity:.35;cursor:not-allowed}canvas#world{position:absolute;inset:0;width:100%;height:100%;display:block}h1,h2,h3,p{margin:0}.serif,h1,h2,h3{font-family:Cinzel,Georgia,serif}button{border:0}.screen{position:absolute;inset:0;display:none;z-index:5}.screen.active{display:flex}.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}.small{font-size:12px;line-height:1.8;color:#bdcbd0}.primary,.secondary{padding:15px 24px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;transition:.2s}.primary{background:var(--gold);color:#182c32;box-shadow:0 4px 25px #0003}.primary:hover{background:#ffe2a6;transform:translateY(-2px)}.secondary{background:#16313b99;border:1px solid var(--line)}.secondary:hover{background:#244651}.iconbtn{background:#102832b3;border:1px solid var(--line);width:38px;height:38px;border-radius:50%;font-size:18px}.topbar{position:absolute;top:28px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:center;gap:15px;z-index:8}.brand{font-family:Cinzel,serif;letter-spacing:.17em;font-size:12px;color:var(--paper)}.back{background:transparent;color:#c6d5d7;font-size:11px;letter-spacing:.12em;padding:10px 0}.back:hover{color:var(--gold)}
+#menu{background:linear-gradient(90deg,rgba(6,22,31,.96) 0%,rgba(6,22,31,.8) 32%,rgba(6,22,31,.08) 85%);align-items:center}.menu-content{margin:0 7vw;max-width:600px;position:relative;padding-top:30px}.menu-content h1{font-size:clamp(52px,7.7vw,108px);letter-spacing:.12em;line-height:.96;font-weight:500;text-shadow:0 5px 40px #071821}.subtitle{font-family:Cinzel,serif;font-size:clamp(14px,2vw,23px);letter-spacing:.19em;color:var(--gold);margin:19px 0 24px}.rule{height:1px;width:230px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0}.menu-buttons{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.menu-buttons button{background:none;text-align:left;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:11px 0;color:#c7d5d7;transition:.2s}.menu-buttons button:hover{color:var(--gold);padding-left:12px}.menu-buttons button.feature{color:var(--gold);font-weight:700;font-size:14px}.menu-buttons button.feature:before{content:"◇";margin-right:13px}.menu-footer{position:absolute;bottom:25px;left:7vw;right:35px;display:flex;justify-content:space-between;gap:20px;font-size:9px;color:#93a8af;letter-spacing:.12em;text-transform:uppercase}.menu-caption{position:absolute;right:7%;bottom:18%;text-align:right;pointer-events:none}.menu-caption .serif{font-size:20px;margin-bottom:8px}.element-row{display:flex;gap:18px;margin-bottom:27px;color:var(--cyan);font-size:22px}
+#selection,#books{background:linear-gradient(180deg,#071922e8,#102e36db);flex-direction:column;align-items:center;padding:90px 5vw 28px;overflow:auto}.section-head{text-align:center;margin-bottom:24px}.section-head h2{font-size:clamp(25px,3vw,40px);font-weight:500;margin:9px 0}.section-head p{color:#a8bfc4;font-size:12px}.avatars{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:min(1060px,100%);flex:1;min-height:390px;max-height:570px}.avatar-card{position:relative;overflow:hidden;border:1px solid #9ac9d53b;background:linear-gradient(145deg,#1c5361aa,#112731);padding:0;text-align:left;transition:.3s;display:flex;flex-direction:column;justify-content:flex-end}.avatar-card:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 20px 60px #0005}.avatar-card.korra{background:linear-gradient(145deg,#263b5899,#102832)}.avatar-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071c25 0%,#071c2566 40%,transparent 75%);pointer-events:none}.avatar-art{position:absolute;inset:0;width:100%;height:100%;opacity:.95}.card-copy{position:relative;z-index:1;padding:30px}.card-copy h3{font-size:36px;letter-spacing:.08em;margin:7px 0}.card-copy p{font-size:12px;color:#b5c9ce;line-height:1.8;max-width:380px}.choose{margin-top:21px;color:var(--gold);font-size:10px;letter-spacing:.2em}.tag{display:inline-block;border:1px solid #afdce633;padding:5px 9px;font-size:9px;letter-spacing:.1em;color:#b8dce1}.selection-foot{font-size:10px;color:#90a8af;margin-top:20px;line-height:1.6;text-align:center}.book-grid{width:min(1140px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:20px}.book-card{position:relative;min-height:330px;text-align:left;border:1px solid var(--line);padding:27px 21px;background:linear-gradient(155deg,#29444a,#142c34);overflow:hidden;display:flex;flex-direction:column;transition:.25s}.book-card:hover{transform:translateY(-6px);border-color:var(--gold)}.book-number{font-size:10px;color:var(--gold);letter-spacing:.16em}.book-glyph{font-size:72px;line-height:1.8;text-align:center;filter:drop-shadow(0 0 22px currentColor);opacity:.8}.book-card h3{font-size:24px;margin-bottom:10px}.book-card p{font-size:11px;color:#b4c8cc;line-height:1.8}.book-card .choose{margin-top:auto;padding-top:24px}.completed{position:absolute;top:13px;right:13px;color:#a0e6c5;font-size:10px}
+.modal-screen{background:#04121bd6;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:25px}.panel{width:min(550px,100%);padding:36px;background:linear-gradient(145deg,#203d46,#10232e);border:1px solid var(--line);box-shadow:0 30px 100px #0006;max-height:90vh;overflow:auto}.panel h2{font-size:29px;font-weight:500;margin:10px 0 16px}.panel p{font-size:13px;color:#c3d1d3;line-height:1.9}.panel .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.setting{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px}.setting button{background:#35545d;padding:9px 15px;color:var(--gold);min-width:80px}.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px;font-size:11px;color:#abc0c5}.controls-grid b{color:var(--paper);display:block;margin-bottom:5px}#intro{background:linear-gradient(90deg,#061923f2,#06192390 65%,#06192322);align-items:center}.intro-copy{max-width:590px;padding:70px 6vw;max-height:100vh;overflow-y:auto}.intro-copy h2{font-size:clamp(31px,4.6vw,58px);line-height:1.15;margin:18px 0 25px}.intro-copy p{font-size:14px;line-height:1.95;color:#c7d7d9}.intro-copy .location{margin:22px 0 30px;font-size:10px;letter-spacing:.18em;color:var(--gold)}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:3;display:none}.hud-top{position:absolute;top:25px;left:30px;display:flex;gap:14px;align-items:center}.portrait{width:53px;height:53px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:#132f3bd9;font-family:Cinzel,serif;font-size:24px;color:var(--gold)}.stats{width:200px}.stat-head{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;margin-bottom:8px;text-shadow:0 1px 5px #000}.bar{height:7px;background:#0719239c;border:1px solid #cadcdf30;margin-bottom:5px;overflow:hidden}.bar>i{display:block;height:100%;transition:width .15s;width:100%;background:linear-gradient(90deg,#508e81,#b4e8bf)}.bar.chi{height:4px}.bar.chi>i{background:linear-gradient(90deg,#3c86ae,#9aeeff)}.quest-box{position:absolute;left:30px;top:111px;width:265px;text-shadow:0 2px 8px #001}.quest-book{font-size:9px;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}.quest-title{font-family:Cinzel,serif;font-size:17px;margin-bottom:8px}.quest-desc{font-size:11px;line-height:1.8;color:#d1e1e2}.quest-count{font-size:10px;color:#a4e3db;margin-top:8px}.hud-right{position:absolute;right:26px;top:23px;text-align:right}.map-frame{width:130px;height:130px;border:1px solid #d4d4b64f;border-radius:50%;overflow:hidden;background:#09232caa;margin-top:12px;box-shadow:0 0 25px #0003}.map-frame canvas{width:100%;height:100%}.score-label{font-size:10px;letter-spacing:.18em;color:var(--gold);margin-top:12px}.hud-buttons{display:flex;justify-content:flex-end;gap:8px;pointer-events:auto}.bottom-hud{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:11px}.elements{display:flex;gap:10px;pointer-events:auto}.element{position:relative;width:59px;height:61px;background:#102934d9;border:1px solid #cadbde40;transition:.2s;color:#c7d9de}.element.active{border-color:var(--gold);background:#31505be6;transform:translateY(-5px);box-shadow:0 0 23px #b9eaff1a}.element .glyph{font-size:25px;display:block}.element small{font-size:8px;letter-spacing:.1em}.element .key{position:absolute;left:4px;top:3px;font-size:8px;opacity:.6}.state-meter{width:240px;height:3px;background:#112733;overflow:hidden}.state-meter i{display:block;background:var(--gold);height:100%;width:0;box-shadow:0 0 12px var(--gold)}.state-label{font-size:8px;letter-spacing:.2em;color:#e5d5a9}.desktop-hints{position:absolute;bottom:25px;left:30px;font-size:10px;color:#c9d5d6;line-height:2;text-shadow:0 2px 4px #000}.desktop-hints kbd{font:9px Inter,Arial;background:#102c36c9;border:1px solid #94abb64a;padding:3px 5px;margin-right:5px}.location-label{position:absolute;top:29px;left:50%;transform:translateX(-50%);font-family:Cinzel,serif;text-align:center;font-size:12px;letter-spacing:.12em;text-shadow:0 2px 10px #000;max-width:37%}.location-label:after{content:"";display:block;width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:9px auto}.interact-prompt{position:absolute;bottom:160px;left:50%;transform:translateX(-50%);padding:11px 18px;border:1px solid #e4c58777;background:#102a34dc;font-size:12px;display:none;text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}.interact-prompt b{color:var(--gold);margin-right:10px}.toast{position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#0c2832df;border:1px solid var(--line);padding:13px 24px;text-align:center;max-width:85%;font-size:12px;color:#f0dbad;opacity:0;transition:opacity .25s;pointer-events:none}.toast.show{opacity:1}.crosshair{position:absolute;left:50%;top:50%;width:4px;height:4px;background:#f5e8be88;border-radius:50%}.boss-hud{position:absolute;left:50%;top:80px;transform:translateX(-50%);width:min(340px,45vw);display:none;text-align:center}.boss-hud p{font:12px Cinzel,serif;margin-bottom:8px;text-shadow:0 2px 5px #000}.boss-hud .bar{height:6px}.boss-hud i{background:linear-gradient(90deg,#b36750,#e8b188)}#damageFlash{position:absolute;inset:0;box-shadow:inset 0 0 130px #d93128;opacity:0;pointer-events:none;transition:opacity .12s;z-index:4}#dialog{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(740px,90%);z-index:7;background:#0d2631f2;border:1px solid var(--line);padding:23px 27px;display:none}.dialog-name{color:var(--gold);font:16px Cinzel,serif;margin-bottom:10px}#dialogText{font-size:13px;line-height:1.8;color:#dae5e5}#dialog button{float:right;margin-top:14px;padding:10px 17px}#mobileControls{display:none;position:absolute;inset:0;pointer-events:none}.joystick{position:absolute;bottom:35px;left:30px;width:110px;height:110px;border-radius:50%;border:1px solid #cde3e333;background:#102a3444;pointer-events:auto;touch-action:none}.stick{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#d8e5dc55;border:1px solid #e1e8dc77;pointer-events:none}.mobile-actions{position:absolute;bottom:35px;right:22px;width:155px;height:130px;pointer-events:auto}.touch-button{position:absolute;border:1px solid #e4d4aa66;background:#173641bf;border-radius:50%;touch-action:none;font-size:10px;letter-spacing:.04em}.touch-button.cast{width:66px;height:66px;right:0;bottom:0;color:var(--gold);font-size:13px}.touch-button.dodge{width:48px;height:48px;left:6px;bottom:4px}.touch-button.state{width:47px;height:47px;right:5px;top:0;font-size:8px}.touch-button.jump{width:43px;height:43px;left:22px;top:4px;font-size:9px}#loading{position:absolute;inset:0;background:#10242d;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:Cinzel,serif;letter-spacing:.18em}.spinner{height:45px;width:45px;border:1px solid #e4c58733;border-top-color:var(--gold);border-radius:50%;animation:spin 1.5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.result-stats{display:flex;gap:30px;margin-top:22px}.result-stats b{font-size:25px;display:block;color:var(--gold);font-weight:400}.result-stats span{font-size:9px;letter-spacing:.1em;color:#a9c0c6}.fade-in{animation:appear .6s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 40%,#03111966);z-index:2}
+.side-track{margin-top:9px;font-size:10px;letter-spacing:.08em;color:#f0d8a0;line-height:1.7}.side-track b{display:block;font-size:8px;letter-spacing:.22em;color:#e4c587;margin-bottom:3px}#dialog{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:min(720px,90vw);background:linear-gradient(150deg,#1d3b45f2,#0d2029f2);border:1px solid #d8c79a55;padding:24px 26px;z-index:9;display:none;box-shadow:0 24px 70px #0008}.dialog-name{font-family:Cinzel,serif;font-size:13px;letter-spacing:.18em;color:#e4c587;margin-bottom:9px;text-transform:uppercase}#dialog p{font-size:14px;line-height:1.85;color:#e8f1f1;margin-bottom:16px}#dialogContinue{display:inline-block}#dialogChoices{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}.choice{text-align:left;background:#16323c;border:1px solid #cfe0e033;padding:12px 15px;transition:.18s}.choice:hover{border-color:#e4c587;background:#22454f;transform:translateX(3px)}.choice b{display:block;font-size:12px;color:#f4e6c6;margin-bottom:4px}.choice span{font-size:11px;color:#a9c1c6;line-height:1.6}.panel.wide{width:min(900px,100%)}.journal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 20px}.journal-stats div{border:1px solid #d8c79a33;padding:11px;text-align:center}.journal-stats b{display:block;font-family:Cinzel,serif;font-size:21px;color:#e4c587}.journal-stats span{font-size:8px;letter-spacing:.14em;color:#9db4ba}.journal-list{max-height:44vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-right:6px}.codex-entry{border-left:2px solid #e4c58755;padding:9px 12px;background:#0e232b66}.codex-entry h4{font-family:Cinzel,serif;font-size:13px;color:#f1e2c2;margin:3px 0 5px;font-weight:500}.codex-entry p{font-size:11px;line-height:1.7;color:#a9c0c6}.codex-era{font-size:8px;letter-spacing:.2em;color:#8adeeb}.journal-list .empty{grid-column:1/-1;font-size:12px;color:#9db4ba;line-height:1.9}@media(max-width:760px){.journal-list{grid-template-columns:1fr}.journal-stats{grid-template-columns:repeat(2,1fr)}#dialog{bottom:13%;padding:18px;width:92vw}.side-track{font-size:9px}}#codex{background:linear-gradient(90deg,#07161fF2 0%,#07161fdd 26%,#07161f77 48%,#07161f22 70%,transparent 100%);align-items:stretch;justify-content:flex-start}.codex-shell{display:flex;width:100%;height:100%}.codex-list{width:min(300px,34vw);padding:26px 18px 18px 24px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#0a1c24f2,#07161fd9);border-right:1px solid #e4c58726}.codex-list h2{font-size:22px;font-weight:500;margin:6px 0 12px}.codex-scroll{overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:6px}.codex-group{font-size:8px;letter-spacing:.2em;color:#e4c587;text-transform:uppercase;margin:14px 0 5px}.codex-item{display:flex;align-items:center;gap:9px;background:none;border:0;color:#c6d6d9;font-size:12px;padding:7px 8px;text-align:left;border-radius:2px;transition:.15s}.codex-item i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px #0006}.codex-item:hover{background:#ffffff0d;color:#fff}.codex-item.active{background:#e4c5871f;color:#f6e7c4}.codex-stage{flex:1;position:relative;touch-action:none;cursor:grab}.codex-stage:active{cursor:grabbing}.codex-info{position:absolute;right:4vw;bottom:5vh;width:min(380px,42vw);background:#0a1b23e6;border:1px solid #e4c58738;padding:18px 20px;backdrop-filter:blur(4px)}.codex-info h3{font-size:27px;font-weight:500;margin:10px 0 3px}.codex-meta{display:flex;flex-wrap:wrap;gap:6px}.codex-meta span{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#8adeeb;border:1px solid #8adeeb40;padding:4px 7px}#codexRole{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e4c587;margin-bottom:10px}#codexBio{font-size:12px;line-height:1.85;color:#c3d4d7}.codex-nav{display:flex;gap:8px;margin-top:14px}.codex-nav button{background:#16323c;border:1px solid #cfe0e02e;padding:7px 16px;color:#e4c587}.intro-prologue{font-size:12.5px;line-height:1.9;color:#a9c0c4;border-left:2px solid #e4c58755;padding-left:14px;margin-top:18px;max-width:520px}.book-theme{font-size:10.5px!important;color:#d8c9a8!important;font-style:italic;margin:4px 0 8px}.book-foes{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}.book-foes .foe{font-size:8px;letter-spacing:.1em;text-transform:uppercase;border:1px solid #f0a08a55;color:#f4b6a4;padding:3px 6px;background:#3a1a1a55}@media(max-width:860px){.codex-list .back{display:none}.codex-shell{flex-direction:column}.codex-list{width:100%;height:auto;max-height:150px;padding:12px 14px;border-right:0;border-bottom:1px solid #e4c58726}.codex-list h2{display:none}.codex-list .eyebrow{font-size:8px}.codex-scroll{flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden}.codex-group{display:none}.codex-item{white-space:nowrap;font-size:11px;padding:6px 9px;background:#ffffff08}.codex-stage{min-height:180px}.codex-info{left:3vw;right:3vw;bottom:2.5vh;width:auto;padding:13px 15px}.codex-info h3{font-size:20px;margin:6px 0 2px}#codexBio{font-size:11px;line-height:1.65}.codex-nav{margin-top:9px}#codexRole{font-size:8.5px;margin-bottom:6px}}@media(max-width:760px){.topbar{left:20px;right:20px;top:16px}.brand{font-size:9px}.menu-content{margin:0 7vw}.menu-caption{display:none}.menu-footer{font-size:8px}.menu-footer span:last-child{display:none}.avatars{gap:12px;min-height:350px}.card-copy{padding:18px}.card-copy h3{font-size:27px}.card-copy p{font-size:10px}.card-copy .eyebrow{font-size:8px;letter-spacing:.13em}.book-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:0}.book-card{min-height:220px;padding:19px}.book-glyph{font-size:40px;line-height:1.5}.book-card h3{font-size:20px}.book-card p{font-size:10px}.section-head{margin-bottom:17px}#selection,#books{padding-top:75px}.intro-copy{padding:70px 7vw}.hud-top{left:15px;top:15px;gap:9px}.portrait{width:40px;height:40px;font-size:19px}.stats{width:135px}.stat-head{font-size:8px}.quest-box{left:17px;top:83px;width:190px}.quest-title{font-size:14px}.quest-desc{font-size:10px}.quest-book{font-size:8px}.hud-right{right:14px;top:15px}.map-frame{width:88px;height:88px}.location-label{top:20px;font-size:9px;max-width:28%;display:none}.bottom-hud{bottom:18px;gap:7px}.element{width:43px;height:49px}.element .glyph{font-size:20px}.element small{font-size:7px}.elements{gap:5px}.state-meter{width:165px}.state-label{font-size:7px}.desktop-hints{display:none}.boss-hud{top:162px;width:220px;max-width:60%}.panel{padding:25px}.interact-prompt{bottom:180px;font-size:10px}.toast{top:33%;font-size:11px}.score-label{font-size:8px}.intro-copy p{font-size:12px}.intro-copy h2{font-size:35px}.selection-foot{font-size:8px}}
+@media(pointer:coarse){#mobileControls{display:block}.desktop-hints{display:none}.bottom-hud{bottom:18px}.interact-prompt{bottom:168px}}
+@media(max-width:480px){.avatars{grid-template-columns:1fr;min-height:650px}.avatar-card{min-height:310px}.avatar-art{width:65%;left:auto;right:0}.card-copy{max-width:83%}.card-copy p{max-width:210px}.card-copy h3{font-size:30px}.section-head h2{font-size:25px}.menu-content h1{font-size:62px}.menu-content .small{font-size:11px}.book-card{padding:15px}.book-card p{line-height:1.6}.joystick{left:15px;bottom:82px;width:95px;height:95px}.stick{left:27px;top:27px}.mobile-actions{right:13px;bottom:77px;width:139px}.bottom-hud{bottom:17px}.quest-box{width:180px}}
+.intro-thread{margin-top:16px;padding:11px 14px;border-left:2px solid var(--gold);background:#0b222b99;font-size:12px!important;line-height:1.8!important;color:#e6d8b9!important}.intro-thread:before{content:"SPIRIT THREAD";display:block;font:8px Inter,Arial;letter-spacing:.24em;color:var(--gold);margin-bottom:5px}.bond-badge{display:none;margin-top:11px;padding:8px 10px;border:1px solid #d8c79a33;background:#0b222b88;font-size:9px;line-height:1.6;color:#cfdde0;letter-spacing:.02em}.bond-badge b,.tutorial-head span{display:block;font-size:8px;letter-spacing:.2em;color:var(--gold);margin-bottom:3px}.journal-current{grid-column:1/-1;border:1px solid #e4c58755;background:linear-gradient(145deg,#19364099,#0d2028aa);padding:14px 16px}.journal-current h4{font-family:Cinzel,serif;font-size:18px;font-weight:500;margin:4px 0 8px;color:#f4e4c1}.journal-current p{font-size:11px;line-height:1.75;color:#b8cbd0;margin:3px 0}.journal-current p b{color:#f0d9a6;font-weight:600}.journal-trail{border-left-color:#8adeeb66}.result-journal{margin-top:13px!important;padding:10px 12px;border-left:2px solid var(--gold);background:#0c222a99;font-size:11px!important}#tutorial{position:absolute;right:26px;bottom:138px;width:286px;padding:15px 17px 13px;border:1px solid #e4c58770;background:#0b242ef2;box-shadow:0 16px 45px #0006;display:none;pointer-events:auto;z-index:6}#tutorial .tutorial-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}#tutorial .tutorial-head span{margin:0;color:var(--gold)}#tutorialCount{font-size:9px;letter-spacing:.15em;color:#9eb9bd;white-space:nowrap}#tutorialStep{font-size:12px;line-height:1.75;color:#e3edee;margin-bottom:9px}#tutorialStep kbd{font:10px Inter,Arial;background:#193843;border:1px solid #94abb64a;padding:2px 5px;margin:0 1px;color:#fff0ce}#tutorialDots{display:flex;gap:5px;margin-bottom:10px}#tutorialDots i{display:block;width:16px;height:3px;background:#31515a}#tutorialDots i.current{background:var(--gold)}#tutorialDots i.done{background:#8ecfb1}#tutorialTouch{display:none;font-size:10px;line-height:1.6;color:#a9c3c7;margin-bottom:8px}#tutorialSkip{background:none;border:1px solid #b9cbd044;color:#b9cbd0;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px}#tutorialSkip:hover{border-color:var(--gold);color:var(--gold)}.settings-sub{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}.bind-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.bind-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:11px;color:#bfd0d4}.bind-btn{background:#193843;border:1px solid #cfe0e03d;color:#f1d9a2;font-size:10px;padding:6px 9px;min-width:68px;text-align:center;letter-spacing:.04em}.bind-btn:hover{border-color:var(--gold)}.bind-btn.waiting{border-color:var(--gold);background:#31505b;color:#fff;animation:pulseBind 1s infinite}@keyframes pulseBind{50%{opacity:.55}}#bindStatus{font-size:10px;color:#9fb9bd;line-height:1.6;margin-top:9px;min-height:16px}#settingsGuide{font-size:10px;line-height:1.85;color:#b7cace;margin-top:14px;padding:11px 12px;background:#0b222b88;border:1px solid #d8c79a24}#settingsGuide b{color:#f0d9a6}.setting-col{flex-direction:column;align-items:flex-start;gap:8px}.setting-col input[type=range]{width:100%}.setting-value{color:var(--gold);font-size:11px;letter-spacing:.08em}#tutorial .tutorial-head span:first-child{white-space:nowrap;font-size:7px;letter-spacing:.12em}@media(max-width:760px){#tutorial{width:224px;right:10px;bottom:228px;padding:12px 13px}.bind-list{grid-template-columns:1fr}}@media(max-width:760px) and (pointer:coarse){#tutorial{bottom:232px}}@media(max-width:480px){#tutorial{width:184px;right:6px;bottom:232px;padding:10px 11px}#tutorialStep{font-size:11px}}@media(max-width:760px) and (pointer:coarse){.bottom-hud{bottom:214px}.interact-prompt{bottom:296px}}@media(max-width:480px) and (pointer:coarse){#tutorial{bottom:352px}}
+@media(max-height:700px){#menu{align-items:flex-start;padding-top:62px;padding-bottom:48px}.menu-content{padding-top:0}.menu-content h1{font-size:48px}.subtitle{font-size:14px;margin:10px 0 12px}.rule{margin:12px 0}.menu-buttons button{padding:8px 0;font-size:11px}.menu-buttons button.feature{font-size:13px}.menu-footer{bottom:10px;font-size:8px;line-height:1.4}.menu-footer span{max-width:100%}}
+.beat-track{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:9px;padding-top:8px;border-top:1px solid #d8c79a2b;font-size:9px;line-height:1.5;letter-spacing:.02em}
+.beat-row{display:flex;gap:4px;align-items:flex-start;color:#8ea7ad;min-width:0}
+.beat-row i{font-style:normal;flex:0 0 auto;width:10px;text-align:center;color:#6f8f96}
+.beat-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.beat-row.done{color:#7fa7a2}.beat-row.done i{color:#9fe0c0}
+.beat-row.current{color:#ffe3a4;font-weight:600}.beat-row.current i{color:#ffe3a4;text-shadow:0 0 8px #ffe3a480}
+.beat-row.upcoming{color:#8ea7ad}
+@media(max-width:480px){.beat-track{gap:2px 6px;font-size:8.5px}}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div class="vignette"></div>
+<div id="loading"><div class="spinner"></div><span>THE WORLD AWAITS</span><span style="font:11px Inter;color:#9eb4bb;letter-spacing:.05em" id="loadNote">Gathering the four elements…</span></div>
+
+<section id="menu" class="screen">
+ <div class="topbar"><span class="brand">THE FOUR NATIONS COLLECTION</span><button class="iconbtn" onclick="openSettings()" aria-label="Settings">⚙</button></div>
+ <div class="menu-content fade-in">
+  <div class="eyebrow" style="margin-bottom:24px">Two lives. One eternal spirit.</div>
+  <h1>AVATAR</h1><div class="subtitle">Legends of Two Eras</div>
+  <p class="small">The elements are yours.<br>The balance of the world is not.</p>
+  <div class="rule"></div>
+  <nav class="menu-buttons">
+   <button class="feature" onclick="showScreen('selection')">New journey</button>
+   <button id="continueBtn" onclick="continueGame()">Continue journey</button>
+   <button onclick="loadSaved()">Load saved journey</button>
+   <button onclick="openSettings()">Settings</button>
+   <button onclick="openJournal('menu')">Journal &amp; lore</button>
+   <button onclick="openCodex('menu')">Character codex</button>
+   <button onclick="openExtras()">The world &amp; controls</button>
+  </nav>
+ </div>
+ <div class="menu-caption"><div class="eyebrow">A world between eras</div><div class="serif" style="margin-top:10px">Balance begins within.</div><p class="small">An elemental adventure</p></div>
+ <div class="menu-footer"><span>Unofficial fan adventure · Avatar Legacy is original and non-canonical</span><span id="menuControls">WASD to move · ← → turn · ↑ ↓ camera · Left click or F to bend (auto-targets nearest foe) · E to interact</span></div>
+</section>
+
+<section id="selection" class="screen">
+ <div class="topbar"><button class="back" onclick="showScreen('menu')">← MAIN MENU</button><span class="brand">CHOOSE YOUR ERA</span><span></span></div>
+ <div class="section-head"><div class="eyebrow">The Avatar cycle</div><h2>One spirit. Two journeys.</h2><p>Choose the legend you will carry.</p></div>
+ <div class="avatars">
+  <button class="avatar-card" onclick="selectAvatar('aang')">
+   <svg class="avatar-art" viewBox="0 0 500 550" aria-hidden="true">
+    <defs><radialGradient id="ag"><stop stop-color="#aff8f5" stop-opacity=".5"/><stop offset="1" stop-color="#aff8f5" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="265" cy="225" r="240" fill="url(#ag)"/>
+    <g fill="none" stroke="#a1e7e4"><ellipse cx="275" cy="235" rx="165" ry="110" stroke-width="3" transform="rotate(-30 275 235)" opacity=".5"/><ellipse cx="275" cy="235" rx="145" ry="170" stroke-width="1" transform="rotate(30 275 235)" opacity=".4"/></g>
+    <path d="M0 370L70 230 130 280 220 120 340 310 405 210 500 360V550H0" fill="#183b48"/>
+    <path d="M185 500L207 323 185 272 234 220 302 220 333 287 302 332 337 500" fill="#dda440"/>
+    <path d="M228 220L205 263 238 321 278 342 302 240 272 221" fill="#e76e38"/>
+    <path d="M225 242L163 212 131 150 112 160 139 237 210 283M306 244L364 210 388 151 406 161 382 236 323 282" fill="#e4b683"/>
+    <ellipse cx="265" cy="180" rx="41" ry="48" fill="#e8bc8a"/>
+    <path d="M255 134V173H245L265 192 285 173H275V134" fill="#baf9ff"/>
+    <path d="M240 185L254 188M277 188L291 185" stroke="#e7ffff" stroke-width="7"/>
+    <path d="M112 150C49 144 63 80 119 78 169 78 163 126 121 116" fill="none" stroke="#c3f0f1" stroke-width="9" opacity=".8"/>
+    <path d="M387 145Q353 99 394 48Q393 89 421 101Q444 141 387 145" fill="#f5bd70" opacity=".9"/>
+    <circle cx="174" cy="326" r="17" fill="#87d5ee"/><path d="M355 310l22-20 24 22-11 21h-30z" fill="#a5b77b"/>
+   </svg>
+   <div class="card-copy"><span class="eyebrow">The Last Airbender</span><h3>AANG</h3><p>An unlikely hero. A world at war. Journey with Team Avatar and restore balance to the Four Nations.</p><div class="choose">ENTER THE HUNDRED YEAR WAR →</div></div>
+  </button>
+  <button class="avatar-card korra" onclick="selectAvatar('korra')">
+   <svg class="avatar-art" viewBox="0 0 500 550" aria-hidden="true">
+    <circle cx="275" cy="210" r="170" fill="#83c4ea" opacity=".1"/>
+    <g fill="#294655"><path d="M0 380V235H40V200H58V380M65 380V270H115V380M125 390V170H138V135H154V170H169V390M350 400V188H363V158H380V188H395V400M410 390V270H453V225H466V270H500V390"/></g>
+    <ellipse cx="270" cy="240" rx="160" ry="115" fill="none" stroke="#7edbeb" stroke-width="11" transform="rotate(-30 270 240)" opacity=".45"/>
+    <path d="M227 307L203 488H251L273 360 290 488H340L314 305" fill="#34586f"/>
+    <path d="M226 227L211 310Q266 341 319 309L305 226" fill="#b7dbdf"/>
+    <path d="M229 267L242 301H286L301 268V320H222" fill="#4087a3"/>
+    <path d="M225 232L174 259 125 221 110 237 170 292 227 277M306 233L349 220 386 163 404 174 365 250 310 277" fill="#bb8b69"/>
+    <path d="M231 172Q224 114 272 117Q317 115 314 176L303 211H241" fill="#1a2935"/>
+    <ellipse cx="272" cy="174" rx="32" ry="42" fill="#c79772"/>
+    <path d="M238 164Q249 146 260 140Q280 166 310 158L302 136 270 120 243 135" fill="#1c2b36"/>
+    <path d="M309 153Q351 139 337 224L319 239Q337 178 303 172" fill="#1c2b36"/>
+    <path d="M247 174h14m19 0h14" stroke="#c5ffff" stroke-width="5"/>
+    <path d="M112 229Q53 210 75 155Q108 127 118 97Q160 155 123 190" fill="none" stroke="#9be8f6" stroke-width="12" opacity=".8"/>
+    <path d="M385 161Q366 110 402 62Q399 111 429 128Q435 162 385 161" fill="#f3a864"/>
+   </svg>
+   <div class="card-copy"><span class="eyebrow">The Legend of Korra</span><h3>KORRA</h3><p>A new age. A restless spirit. Face a changing world where strength alone cannot bring balance.</p><div class="choose">ENTER THE AGE OF REPUBLIC CITY →</div></div>
+  </button>
+ </div>
+ <p class="selection-foot">A condensed, playable fan adventure with original dialogue and chapter encounters inspired by both series.</p>
+</section>
+
+<section id="books" class="screen">
+ <div class="topbar"><button class="back" onclick="showScreen('selection')">← CHOOSE AVATAR</button><span class="brand" id="bookEra"></span><span></span></div>
+ <div class="section-head"><div class="eyebrow">Open a new chapter</div><h2 id="bookHeading">The journey of Aang</h2><p>Every book is available. Completed chapters can be replayed.</p></div>
+ <div id="bookGrid" class="book-grid"></div>
+ <p class="selection-foot">Three connected story chapters per book · Progress is saved at every story beat<br>Avatar Legacy is an original, non-canonical post-war epilogue.</p>
+</section>
+
+<section id="intro" class="screen">
+ <div class="intro-copy fade-in"><div class="eyebrow" id="introBook"></div><h2 id="introTitle"></h2><p id="introText"></p><p class="intro-prologue" id="introPrologue"></p><p class="intro-thread" id="introThread"></p><div class="location" id="introLocation"></div><button class="primary" onclick="beginChapter()">Begin chapter →</button><button class="back" style="display:block;margin-top:15px" onclick="renderBooks()">← RETURN TO BOOKS</button></div>
+</section>
+
+<div id="hud">
+ <div class="hud-top"><div class="portrait" id="portrait">A</div><div class="stats"><div class="stat-head"><span id="playerName">AANG</span><span id="hpText">100 / 100</span></div><div class="bar"><i id="hpBar"></i></div><div class="bar chi"><i id="chiBar"></i></div></div></div>
+ <div class="quest-box"><div class="quest-book" id="questBook"></div><div class="quest-title" id="questTitle"></div><div class="quest-desc" id="questDesc"></div><div class="quest-count" id="questCount"></div><div class="beat-track" id="beatTrack"></div><div class="side-track" id="sideTrack"></div><div class="bond-badge" id="bondBadge"></div></div>
+ <div class="location-label" id="locationLabel"></div>
+ <div class="hud-right"><div class="hud-buttons"><button class="iconbtn" onclick="togglePause()" aria-label="Pause">Ⅱ</button></div><div class="map-frame"><canvas id="minimap" width="200" height="200"></canvas></div><div class="score-label">BALANCE <span id="scoreText">0</span></div></div>
+ <div class="boss-hud" id="bossHud"><p id="bossName"></p><div class="bar"><i id="bossBar"></i></div></div>
+ <div class="crosshair"></div>
+ <div class="bottom-hud"><div class="elements" id="elements"></div><div class="state-meter"><i id="stateBar"></i></div><div class="state-label" id="stateLabel">R · AVATAR STATE · 0%</div></div>
+ <div class="desktop-hints" id="hudHints"></div>
+ <div class="interact-prompt" id="interactPrompt" onclick="interact()"></div>
+ <div class="toast" id="toast"></div>
+ <div id="tutorial" role="status" aria-live="polite"><div class="tutorial-head"><span>FIRST STEPS</span><span id="tutorialTitle">Move</span><span id="tutorialCount">1 / 7</span></div><div id="tutorialDots"></div><div id="tutorialStep"></div><div id="tutorialTouch">Touch: use the joystick and action buttons. Tap the interaction prompt to talk or use objects.</div><button type="button" id="tutorialSkip" onclick="skipTutorial()">Skip tutorial</button></div>
+ <div id="mobileControls">
+  <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+  <div class="mobile-actions"><button class="touch-button cast" id="castTouch">BEND</button><button class="touch-button dodge" onclick="dodge()">DODGE</button><button class="touch-button state" onclick="avatarState()">AVATAR</button><button class="touch-button jump" onclick="jump()">JUMP</button></div>
+ </div>
+</div>
+<div id="damageFlash"></div>
+<div id="dialog"><div class="dialog-name" id="dialogName"></div><p id="dialogText"></p><div id="dialogChoices"></div><button class="primary" id="dialogContinue" onclick="closeDialog()">Continue →</button><div style="clear:both"></div></div>
+
+<section id="codex" class="screen">
+ <div class="codex-shell">
+  <aside class="codex-list"><div class="eyebrow">Character codex</div><h2>People of two eras</h2><div class="codex-scroll" id="codexList"></div><button class="back" style="margin-top:14px" onclick="closeCodex()">← BACK</button></aside>
+  <div class="codex-stage" id="codexStage"></div>
+ </div>
+ <div class="codex-info"><div class="codex-meta" id="codexMeta"></div><h3 id="codexName"></h3><p id="codexRole"></p><p id="codexBio"></p><div class="codex-nav"><button onclick="cycleCharacter(-1)">←</button><button onclick="cycleCharacter(1)">→</button><button onclick="closeCodex()">Back</button></div></div>
+</section>
+
+<section id="journal" class="screen modal-screen"><div class="panel wide"><div class="eyebrow">The Avatar's journal</div><h2>What the world remembers</h2><div class="journal-stats" id="journalStats"></div><div class="journal-list" id="journalList"></div><p class="small" style="margin-top:16px">Lore is recovered by speaking with companions, reading spirit echoes, finishing chapters and completing side favors.</p><div class="actions"><button class="primary" onclick="closeJournal()">Close journal</button></div></div></section>
+
+<section id="pause" class="screen modal-screen"><div class="panel"><div class="eyebrow">A moment of stillness</div><h2>Journey paused</h2><p>Your chapter checkpoint is saved. Take a breath, then return to the world.</p><div class="actions"><button class="primary" onclick="resumeGame()">Resume</button><button class="secondary" onclick="openJournal('pause')">Journal</button><button class="secondary" onclick="openSettings()">Settings</button><button class="secondary" onclick="returnToMenu()">Main menu</button></div><div class="controls-grid" id="pauseControls"></div></div></section>
+
+<section id="settings" class="screen modal-screen"><div class="panel"><div class="eyebrow">Find your balance</div><h2>Settings</h2><div class="setting"><span>Sound & ambient tones</span><button id="soundSetting" onclick="toggleSound()">ON</button></div><div class="setting"><span>Rendering detail</span><button id="qualitySetting" onclick="toggleQuality()">HIGH</button></div><div class="setting setting-col"><div style="display:flex;justify-content:space-between;width:100%"><span>Camera sensitivity (mouse and arrow keys)</span><span class="setting-value" id="sensValue">1.0×</span></div><input id="sensitivity" type="range" min="0.3" max="2" step=".1" value="1" aria-label="Camera sensitivity"></div><div class="setting"><span>Reduced camera shake</span><button id="shakeSetting" onclick="toggleShake()">STANDARD</button></div><div class="setting"><span>Tutorial prompts</span><button id="tutorialSetting" onclick="toggleTutorial()">ON</button></div><p class="small" id="tutorialNote" style="margin-top:10px">Tutorial prompts appear during play until you use each control.</p><div class="actions" style="margin-top:16px"><button class="secondary" onclick="replayTutorial()">Replay tutorial</button></div><div class="settings-sub">Key bindings</div><div class="bind-list" id="keyBindList"></div><div id="bindStatus">Click a key button, then press the key you want to use. Esc cancels.</div><div class="settings-sub">How to play</div><p class="small" style="margin-top:0">Bend (left click or F) auto-targets the nearest foe. Turn with ← → to rotate the Avatar and camera. Tilt the camera with ↑ ↓. Pause stops all movement and combat.</p><p class="small" style="margin-top:8px" id="settingsGuide"></p><p class="small" style="margin-top:8px">Support: keyboard and mouse, plus touch controls on coarse-pointer screens (joystick, BEND, DODGE, AVATAR, JUMP, tap prompt to interact). Gamepad is not supported.</p><div class="actions"><button class="primary" onclick="closeSettings()">Done</button></div></div></section>
+
+<section id="extras" class="screen modal-screen"><div class="panel"><div class="eyebrow">The four elements</div><h2>A world in balance</h2><p>This unofficial browser fan adventure presents a compact anthology of original encounters inspired by the two animated series—not a complete adaptation of every episode.</p><div class="controls-grid"><div><b>◌ AIR</b>Fast strikes. Push enemies away.</div><div><b>≋ WATER</b>Slow foes and control the fight.</div><div><b>⬡ EARTH</b>Heavy, area-of-effect impacts.</div><div><b>♨ FIRE</b>Rapid, high-damage bending.</div></div><p style="margin-top:20px">Every chapter is a multi-beat adventure. Each opens with a companion conversation and a choice that changes how you fight and what the journal remembers. Then come three or more different action scenes drawn from the chapter's own story: an elemental trial, rescuing civilians, escorting allies through ambushes, defending a place in stages, cutting signal banners or equipment, reading clues, chasing a fleeing target, or duelling a named rival. Each scene has its own goal and marker, and the chapter tracker shows the current and upcoming beats. Companions walk beside you and use their own assist ability in a fight; talk to them between beats for an optional conversation. Checkpoints save at every beat, so a defeat returns you to the last one. Then face a three-phase confrontation with story beats between phases, and return through the spirit gate for a resolution and travel hook toward the next chapter. Optional favors from people in the world add balance, conviction and journal lore. Fill the Avatar meter through combat, then press R for eight seconds of amplified Avatar State.</p><p id="extrasGuide" style="margin:14px 0 0;font-size:11px;line-height:1.85;color:#9db9be"></p><p style="margin-top:14px;font-size:11px;color:#90adb5">Bending auto-targets the nearest foe. Avatar Legacy is an original, non-canonical epilogue and is labeled as such on its book card.</p><div class="actions"><button class="primary" onclick="showScreen('menu')">Return</button></div></div></section>
+
+<section id="result" class="screen modal-screen"><div class="panel"><div class="eyebrow" id="resultEyebrow">Balance restored</div><h2 id="resultTitle"></h2><p id="resultText"></p><p class="small result-journal" id="resultJournal"></p><div class="result-stats"><div><b id="resultScore">0</b><span>BALANCE EARNED</span></div><div><b id="resultTime">0:00</b><span>CHAPTER TIME</span></div></div><div class="actions"><button class="primary" id="resultNext" onclick="nextChapter()">Continue journey →</button><button class="secondary" onclick="renderBooks()">Book selection</button></div></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const glyphs=['◌','≋','⬡','♨'], elementNames=['Air','Water','Earth','Fire'], elementColors=[0xd0f6ef,0x69d6ff,0xb3cb7d,0xffa15b];
+const C=(title,location,biome,ally,boss,intro,talk,outro)=>({title,location,biome,ally,boss,intro,talk,outro});
+const campaign={
+ aang:[
+ {name:'Water',color:'#8ddfee',glyph:'≋',chapters:[
+ C('The boy in the iceberg','Southern Water Tribe','snow','Katara','Zuko’s patrol','A hundred years of war have passed. Freed from the ice by Katara and Sokka, Aang discovers that the world he remembers is gone. A Fire Nation ship approaches the village.','You don’t have to face this alone, Aang. Help us clear a path through the village. Sokka will get everyone to safety.','The village is safe for now. Aang leaves with Katara and Sokka, seeking a waterbending teacher in the North.'),
+ C('The waterbending scroll','Earth Kingdom riverlands','forest','Katara','Pursuing captain','The journey north brings new friends and dangerous pursuers. Beside an Earth Kingdom river, Aang and Katara practice the movements of water while a Fire Nation patrol searches the banks.','Water is change. Don’t fight every obstacle head-on. Let’s recover our supplies and keep moving north.','With supplies recovered and another lesson learned, the companions continue toward the great ice walls of the Northern Water Tribe.'),
+ C('Siege of the North','Northern Water Tribe','snow','Yue','Admiral Zhao','At the North Pole, Master Pakku’s lessons are interrupted by Zhao’s fleet. As the moon rises, Aang must protect a path to the Spirit Oasis while his friends defend the city.','The spirits are not separate from this world. Protect the oasis, Aang. Our people need the moon—and they need hope.','Zhao’s assault ends after the Moon Spirit is restored through Yue’s sacrifice. The North survives, but the war continues. Aang must now learn earthbending.')
+ ]},
+ {name:'Earth',color:'#b7ce88',glyph:'⬡',chapters:[
+ C('A lesson in patience','Omashu','earth','King Bumi','Occupation captain','Omashu has fallen under Fire Nation occupation. Aang returns to find Bumi choosing his moment rather than fighting without purpose. The next step is to find a teacher who listens to the earth.','Neutral jing, Aang! Sometimes the right move is to wait. But those civilians need a road out. Make them one.','Aang helps the townspeople escape. Trusting Bumi’s wisdom, the companions search for an earthbending teacher who can wait and listen.'),
+ C('The blind bandit','Gaoling foothills','earth','Toph','Earth Rumble champion','In Gaoling, a young earthbending prodigy sees the world through its vibrations. Toph’s direct approach challenges everything Aang knows about moving around a problem.','Stop dancing around it, Twinkle Toes. Stand your ground. Feel where they are, then make your move.','Toph joins Team Avatar. With a new teacher and a firmer stance, Aang journeys toward Ba Sing Se and the promise of allies.'),
+ C('The crossroads','Ba Sing Se','earth','Katara','Azula','Behind the walls of Ba Sing Se, the Dai Li protect secrets instead of people. Long Feng’s influence gives way to an even greater threat as Azula turns the city’s defenders against it.','The city is changing hands. We have to reach our friends before the exits close. Whatever happens, we leave together.','Ba Sing Se falls. In the crystal catacombs, Azula strikes Aang as he enters the Avatar State. Katara saves him with spirit water, and the survivors escape with the Earth Kingdom’s hope in their hands.')
+ ]},
+ {name:'Fire',color:'#f6b081',glyph:'♨',chapters:[
+ C('The day of black sun','Fire Nation capital','fire','Sokka','Palace commander','Disguised in the Fire Nation, Team Avatar prepares for an invasion during a solar eclipse. The window is brief, and the Fire Lord is nowhere to be found.','We’ve only got one chance at this. Clear the route, keep the group together, and be ready to retreat if the plan changes.','The invasion fails; the adults stay behind so the younger fighters can escape. The group regathers at the Western Air Temple.'),
+ C('A different kind of fire','Western Air Temple','temple','Zuko','Combustion assassin','Zuko offers to teach Aang, but trust cannot be demanded. A deadly pursuer threatens the Western Air Temple as Team Avatar decides whether an old enemy can become a friend.','I can’t undo what I did. I can choose what I do now. Let me help protect them. Then we find a better way to understand fire.','The threat to the temple ends. Zuko earns his place, and he and Aang learn from the dragons that fire is life, not merely destruction. After rescuing their friends, they prepare for the comet.'),
+ C('Sozin’s comet','Wulong Forest','fire','Zuko','Fire Lord Ozai','The comet burns above a world on the edge of ruin. While his friends confront the Fire Nation’s forces, Aang must stop Ozai without abandoning the beliefs that define him.','You don’t have to become him to stop him. The rest of us have our part. This one is yours.','Aang defeats Ozai and removes his bending rather than taking his life. Zuko becomes Fire Lord. The Hundred Year War ends, and the long work of restoring balance begins.')
+ ]},
+ {name:'Avatar Legacy',color:'#e9d393',glyph:'☯',original:true,chapters:[
+ C('After the silence','Earth Kingdom reconstruction','forest','Katara','Renegade captain','Original, non-canonical epilogue. Peace has been declared, but rebuilding is slower than ending a battle. Aang and Katara bring supplies to a settlement divided by years of fear.','Winning the war was one moment. Helping people live together again will take many more. Let’s begin with the people right here.','The supply road reopens. For one small village, peace becomes something they can touch.'),
+ C('Bridges between nations','Four Nations crossroads','earth','Sokka','Arms smuggler','Original, non-canonical epilogue. A shared trade route could reunite old neighbors, but weapons left from the war threaten the fragile accord.','I like plans with bridges. Actual bridges, especially. Get the workers through safely and I’ll handle the negotiations.','The bridge opens under the banners of all four nations. Aang sees a future built through cooperation.'),
+ C('A new dawn','Restored Air sanctuary','temple','Toph','Rogue warband leader','Original, non-canonical epilogue. An abandoned Air Nomad sanctuary is being restored as a place of learning for all nations. One final threat stands between its first students and their new home.','Pretty good place to start over. Just make sure the foundations are solid. I mean that literally.','The sanctuary welcomes its first visitors. The Avatar’s legacy is not a world without conflict, but a world willing to seek balance together.')
+ ]}
+ ],
+ korra:[
+ {name:'Air',color:'#b9e5dc',glyph:'◌',chapters:[
+ C('Welcome to Republic City','Republic City','city','Tenzin','Triad enforcer','Korra arrives in a city of radios, automobiles, and restless ambition. Tenzin offers a home on Air Temple Island, but the streets reveal problems that cannot simply be punched away.','Airbending asks you to notice what you cannot control. Start by protecting these people, not by proving your strength.','Korra finds a home on Air Temple Island and a new challenge in airbending. The city’s conflicts are only beginning.'),
+ C('A city divided','Pro-bending district','city','Mako','Equalist lieutenant','Pro-bending brings Korra, Mako, and Bolin together. Beyond the arena, Amon’s Equalist movement feeds on real grievances while turning the city against its benders.','Bolin’s getting people out through the side streets. Keep this route clear. We win this by making sure everyone gets home.','The team survives the attack, but the Equalists tighten their grip on Republic City. Korra must face the fear Amon has awakened in her.'),
+ C('The voice of fear','Republic City waterfront','city','Tenzin','Amon','Amon’s revolution reaches its height. With her friends in danger and the city divided, Korra faces an opponent whose greatest weapon is the fear of losing who she is.','You are more than your bending, Korra. Whatever he takes from you, he cannot decide who you choose to be.','Amon’s deception is exposed. When her other elements are blocked, Korra finally airbends to protect Mako. With Aang’s guidance, she reconnects with her power and helps the city begin to heal.')
+ ]},
+ {name:'Spirits',color:'#b3a5f2',glyph:'✧',chapters:[
+ C('The southern lights','Southern Water Tribe','snow','Tenzin','Angered guardian','At the Southern Water Tribe, troubled spirits reveal a growing imbalance. Unalaq’s guidance draws Korra toward the spirit portals as political tensions divide her family and her people.','A spirit’s anger is a sign, not an invitation to strike first. Clear the way, then listen to what this place is telling you.','The southern portal opens. Northern occupation deepens the conflict, and Korra begins to question the purpose behind Unalaq’s guidance.'),
+ C('Between worlds','Spirit World','spirit','Jinora','Dark spirit','Separated from familiar certainties, Korra enters a world shaped by emotion. Jinora’s spiritual insight offers a path through fear as Harmonic Convergence approaches.','Everything here feels what we bring with us. Slow down. A small light can still show us where to go.','Korra learns of the first Avatar and the bond with Raava. Unalaq’s plan threatens to free Vaatu as the planets align.'),
+ C('Harmonic convergence','Tree of Time','spirit','Jinora','Unalaq & Vaatu','The barriers between worlds thin. Vaatu is free, and Unalaq seeks to replace the Avatar’s balance with darkness. Korra must find strength beyond the lives that came before her.','The light isn’t gone. It can begin again. Trust the part of you that still reaches for it.','Korra reunites with Raava and defeats the Dark Avatar, but her connection to the past Avatars is lost. She leaves the spirit portals open, beginning a new relationship between humans and spirits.')
+ ]},
+ {name:'Change',color:'#b6dc9a',glyph:'❋',chapters:[
+ C('Winds of change','Earth Kingdom countryside','forest','Tenzin','Bandit leader','New airbenders appear across the world after Harmonic Convergence. Korra and Tenzin search for them, hoping to rebuild the Air Nation while a dangerous prisoner discovers powers of his own.','The Air Nation is not just a memory anymore. Give these people a chance to choose what their new abilities can mean.','New students join Tenzin. Meanwhile, Zaheer reunites the Red Lotus and turns his attention toward the Avatar.'),
+ C('The metal clan','Zaofu','earth','Suyin','Red Lotus infiltrator','Within Zaofu’s metal domes, Korra discovers new ways to bend—and a conspiracy closing around her. The Red Lotus will stop at nothing to reach its target.','Metal bends because nothing is as rigid as it looks. Keep your eyes open. Someone is testing our defenses.','The attack is repelled, but the Red Lotus escapes. With the Earth Kingdom in turmoil, Zaheer threatens the new Air Nation to draw Korra out.'),
+ C('Venom of the Red Lotus','Air temple highlands','temple','Jinora','Zaheer','Korra offers herself to save the airbenders. The Red Lotus attempts to destroy the Avatar cycle with poison, and Zaheer takes flight. The new Air Nation must stand together.','You came for us. Now we’re here for you. You don’t have to carry the sky on your own.','The airbenders bring Zaheer down, and Suyin removes the poison from Korra. The damage remains. As Jinora becomes an airbending master, Korra faces a long road to recovery.')
+ ]},
+ {name:'Balance',color:'#dfc395',glyph:'☯',chapters:[
+ C('Korra alone','Foggy Swamp','forest','Toph','Echo of fear','Years after the Red Lotus, Korra searches for herself beyond public expectations. In the swamp, Toph helps her confront the poison—and the fear—she has carried for too long.','You can keep fighting what happened, or you can feel where you are now. Your friends are still out there. So are you.','Korra releases the remaining poison and begins reconnecting with the world. Kuvira’s Earth Empire grows stronger while the Avatar regains her footing.'),
+ C('The price of order','Zaofu outskirts','earth','Suyin','Earth Empire commander','Kuvira promises unity through force. Zaofu refuses to submit, and Korra must face an opponent whose certainty hides the cost of control.','Order isn’t the same as peace. Help our people reach safety. We can stand against her without becoming like her.','Zaofu falls to Kuvira. Korra returns to Republic City, where a meeting with Zaheer helps her move beyond fear and reconnect with her spirit.'),
+ C('The last stand','Republic City spirit wilds','city','Mako','Kuvira','A giant spirit-vine weapon advances on Republic City. Team Avatar works together to disable it, while Korra prepares to face Kuvira—and the power neither of them can truly control.','We’ll take care of the weapon. You reach Kuvira. There are still people inside those streets, and we’re not leaving them behind.','The weapon is disabled. Korra shields Kuvira from its final blast, creating a new spirit portal. Choosing compassion over revenge, she helps end the conflict. A new balance begins—and Korra and Asami step into a new journey together.')
+ ]}
+ ]
+};
+let avatar='aang',bookIndex=0,chapterIndex=0,mode='menu',previousSettings='menu',questStep=0;
+let saved={},completed={};try{saved=JSON.parse(localStorage.getItem('twoErasSave')||'{}');completed=JSON.parse(localStorage.getItem('twoErasComplete')||'{}')}catch(e){}
+let scene,camera,renderer,worldGroup,player,playerRig,ally,allyMarker,portal,shrineMeshes=[],enemies=[],shots=[],particles=[],warnings=[],colliders=[];
+let hp=100,chi=100,charge=0,score=0,chapterScore=0,element=0,castCooldown=0,dodgeTime=0,dodgeCooldown=0,avatarTime=0,elapsed=0,animTime=0,jumpY=0,jumpV=0,shake=0,sealCount=0,keys={},moveStick={x:0,y:0},camYaw=0,camPitch=.5,camDist=11.7,camTargetDist=11.7,camProbe=0,dragging=false,dragX=0,dragY=0,mouseFire=false,dead=false;
+let seals=[],allySpoken=false,bossSpawned=false,bossDefeated=false,currentTarget=null,toastTimer=0,dialogCallback=null,worldTime=0;
+let soundEnabled=true,highQuality=true,audioCtx,ambientGain,sensitivity=1,lastTime=0,camInitialized=false;
+const tmp=new THREE.Vector3(),forward=new THREE.Vector3(),velocity=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+const palettes={
+ snow:{sky:0x96becb,ground:0xc4dee0,fog:0xb6d4dc,rock:0x6c9cac,roof:0x458398,leaf:0x668f9e},
+ forest:{sky:0x89b6b6,ground:0x6c977b,fog:0xa1c7b4,rock:0x69877c,roof:0x325f65,leaf:0x345f55},
+ earth:{sky:0xb8c3ac,ground:0xa9ad83,fog:0xbac5a5,rock:0x7b8f76,roof:0x386d59,leaf:0x527b56},
+ fire:{sky:0x7a7c96,ground:0x948d83,fog:0xa6a0a7,rock:0x5e6972,roof:0x733f3e,leaf:0x975e50},
+ temple:{sky:0x99c2cc,ground:0xb7b99c,fog:0xb5d4d2,rock:0x7d9193,roof:0x547a65,leaf:0x668c70},
+ city:{sky:0x7fa9bb,ground:0x80969a,fog:0xadc7cf,rock:0x71868c,roof:0x345969,leaf:0x426d60},
+ spirit:{sky:0x5e6a9c,ground:0x648e93,fog:0x91a2bc,rock:0x626d8a,roof:0x7865a0,leaf:0xa07faf}
+};
+const sphereGeo=new THREE.SphereGeometry(1,8,6);
+const particleMats={};
+function mat(color,roughness=1){return new THREE.MeshStandardMaterial({color,roughness})}
+function mesh(geo,color,x=0,y=0,z=0,parent=worldGroup){let m=new THREE.Mesh(geo,typeof color==='number'?mat(color):color);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+function box(w,h,d,c,x,y,z,p){return mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,p)}
+function cyl(rt,rb,h,c,x,y,z,p,sides=12){return mesh(new THREE.CylinderGeometry(rt,rb,h,sides),c,x,y,z,p)}
+function ball(r,c,x,y,z,p){let m=mesh(sphereGeo,c,x,y,z,p);m.scale.setScalar(r);return m}
+function ring(radius,color,parent,x=0,y=.04,z=0){let m=new THREE.Mesh(new THREE.TorusGeometry(radius,.045,6,48),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.8}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);parent.add(m);return m}
+function glowPillar(x,z,color,parent=worldGroup){let g=new THREE.Group();g.position.set(x,0,z);parent.add(g);let m=new THREE.Mesh(new THREE.CylinderGeometry(.12,.32,5,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.19,depthWrite:false}));m.position.y=2.5;g.add(m);ring(1.1,color,g);return g}
+function makeAllyBeacon(x,z){
+ let g=glowPillar(x,z,0xffdd9a);
+ let beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.2,8,8),new THREE.MeshBasicMaterial({color:0xffe3a3,transparent:true,opacity:.32,depthWrite:false}));beam.position.y=4;g.add(beam);
+ let gem=new THREE.Mesh(new THREE.OctahedronGeometry(.4),new THREE.MeshBasicMaterial({color:0xffefc2}));gem.position.y=4.9;g.add(gem);
+ let halo=ring(1.75,0xffe3a0,g);halo.position.y=.08;
+ g.userData.gem=gem;return g;
+}
+function init(){
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,240);
+ renderer=new THREE.WebGLRenderer({canvas:$('world'),antialias:true,alpha:false});
+ renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+ scene.add(new THREE.HemisphereLight(0xe2faff,0x53666e,2.1));
+ const sun=new THREE.DirectionalLight(0xffe6be,2.8);sun.position.set(-25,45,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:1,far:120});sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;scene.add(sun);
+ buildWorld('temple');$('loading').style.display='none';$('continueBtn').disabled=!saved.avatar;
+ showScreen('menu');requestAnimationFrame(loop);
+}
+function disposeWorld(){if(!worldGroup)return;worldGroup.traverse(o=>{if(o.geometry&&o.geometry!==sphereGeo)o.geometry.dispose();if(o.material){let ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(!Object.values(particleMats).includes(m))m.dispose()})}});scene.remove(worldGroup)}
+function buildWorld(biome){
+ disposeWorld();worldGroup=new THREE.Group();scene.add(worldGroup);colliders=[];enemies=[];shots=[];particles=[];warnings=[];shrineMeshes=[];seals=[];portal=null;const p=palettes[biome];scene.background=new THREE.Color(p.sky);scene.fog=new THREE.Fog(p.fog,34,118);
+ mesh(new THREE.PlaneGeometry(180,180),p.ground,0,-.045,0).rotation.x=-Math.PI/2;
+ // Broad stone walkway and individual inset slabs.
+ box(8,.08,83,biome==='snow'?0xcfe6e5:biome==='spirit'?0x899eae:0xc3bda0,0,0,-5);
+ for(let z=-44;z<38;z+=3)for(let x=-3;x<=3;x+=3){let b=box(2.8,.07,2.8,biome==='snow'?0xdae9e6:0xbbb69d,x,.06,z);b.rotation.y=(Math.random()-.5)*.035}
+ for(let i=0;i<26;i++){let a=i/26*Math.PI*2,r=64+Math.random()*18,h=14+Math.random()*30;let mountain=cyl(.1,10+Math.random()*10,h,p.rock,Math.cos(a)*r,h/2-1,Math.sin(a)*r,worldGroup,5);mountain.rotation.y=Math.random()*6;if(biome==='snow')cyl(0,5,h*.35,0xe6eeea,mountain.position.x,h*.84,mountain.position.z,worldGroup,5)}
+ // Water ribbon is outside the principal combat route.
+ let waterMat=new THREE.MeshStandardMaterial({color:biome==='spirit'?0x858ad6:0x3c95a8,roughness:.22,metalness:.25,transparent:true,opacity:.85});
+ box(13,.07,130,waterMat,-39,-.005,-4);
+ for(let i=0;i<10;i++)box(10,.06,.16,0x9bd9db,-39,.06,-50+i*11);
+ box(18,.6,5,0xb6b6a0,-38,.25,17);
+ // Buildings, trees, and lanterns establish each location.
+ for(let side of [-1,1]){
+  for(let i=0;i<5;i++){let x=side*(24+(i%2)*7),z=24-i*14;
+   if(biome==='city')cityBuilding(x,z,p,10+(i%3)*5);
+   else if(biome==='snow')iceHouse(x,z,p);
+   else if(biome==='spirit')spiritTree(x,z,p,1.1+i*.12);
+   else templeBuilding(x,z,p,i===2?1.3:.85);
+  }
+  for(let i=0;i<8;i++){let x=side*(16+Math.random()*30),z=-47+Math.random()*89;if(Math.abs(x)<22&&Math.abs(z)<25)continue;tree(x,z,p,biome)}
+  for(let z=-32;z<32;z+=12)lantern(side*5.8,z,biome==='spirit'?0xcb9bff:0xffd390);
+ }
+ templeBuilding(0,-48,p,1.45);
+ // Gate overlooking the approach.
+ for(let x of [-7,7]){cyl(.55,.7,7,p.rock,x,3.5,29);box(2,.35,2,0xc9c3a9,x,6.7,29)}
+ let beam=box(16,.7,1.4,p.roof,0,7,29);box(18,.3,2,p.roof,0,7.55,29);
+ // Small scattered stones, grasses, and spirit lights.
+ for(let i=0;i<100;i++){let x=(Math.random()-.5)*118,z=(Math.random()-.5)*120;if(Math.abs(x)<9||Math.abs(x+39)<8)continue;let rock=cyl(.12,.6+Math.random()*.6,.3+Math.random()*.5,p.rock,x,.17,z,worldGroup,5);rock.rotation.y=Math.random()*6}
+ playerRig=createPerson(avatar);player=playerRig.group;player.position.set(0,0,23);worldGroup.add(player);
+ ally=createPerson(avatar==='aang'?'katara':'tenzin').group;ally.position.set(1.6,0,19.25);ally.rotation.y=Math.PI;worldGroup.add(ally);allyMarker=makeAllyBeacon(1.6,19.25); 
+ for(let [x,z] of [[-13,5],[14,-6],[-9,-20]]){
+  const g=new THREE.Group();g.position.set(x,0,z);worldGroup.add(g);
+  cyl(1.1,1.4,.5,p.rock,0,.25,0,g);cyl(.65,.85,.25,0xd8c896,0,.6,0,g);
+  let crystal=mesh(new THREE.OctahedronGeometry(.6),new THREE.MeshStandardMaterial({color:0xc1eeed,emissive:0x62babf,emissiveIntensity:.6,roughness:.2}),0,1.8,0,g);
+  ring(1.8,0x91dfe1,g);let beacon=glowPillar(0,0,0x9ce8e7,g);
+  seals.push({x,z,group:g,crystal,beacon,taken:false,spawned:false});
+ }
+ for(let i=0;i<60;i++){let m=ball(.025+Math.random()*.045, new THREE.MeshBasicMaterial({color:biome==='spirit'?0xdbb2ff:0xd3f5ed,transparent:true,opacity:.65}), (Math.random()-.5)*100,1+Math.random()*9,(Math.random()-.5)*100);m.userData.ambient=true;m.userData.phase=Math.random()*6}
+ camInitialized=false;
+}
+function templeBuilding(x,z,p,s){
+ let g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);worldGroup.add(g);
+ box(9,.6,7,0xc3c2a8,0,.3,0,g);box(7,4,5,p.rock,0,2.5,0,g);
+ for(let dx of [-3,3])for(let dz of [-2.4,2.4])cyl(.17,.24,4,0xd8d5b6,dx,2.8,dz,g);
+ for(let k=0;k<3;k++){let roof=cyl(0,7-k*.65,.9,p.roof,0,5.1+k*.6,0,g,4);roof.rotation.y=Math.PI/4;roof.scale.z=.76}
+ box(1.8,2.8,.08,0x263d43,0,1.9,2.55,g);
+ colliders.push({x,z,r:4.3*s});
+}
+function cityBuilding(x,z,p,h){
+ box(8,h,7,p.rock,x,h/2,z);box(8.7,.5,7.7,p.roof,x,h,z);box(5,2,5,p.roof,x,h+1,z);
+ for(let y=2;y<h-1;y+=2.8)for(let dx of [-2.4,0,2.4])box(.8,1.35,.08,0xbddfce,x+dx,y,z+3.54);
+ colliders.push({x,z,r:5});
+}
+function iceHouse(x,z,p){let m=ball(4,0xc8e3e4,x,0,z);m.scale.y=2.8;box(2,2.2,1.5,p.roof,x,1,z+3);colliders.push({x,z,r:4.5});ring(4.15,0x91c4d0,worldGroup,x,.2,z)}
+function spiritTree(x,z,p,s=1){cyl(.3,.9,7*s,0x756d87,x,3.5*s,z);for(let i=0;i<4;i++){let crown=ball(3*s,p.leaf,x+Math.cos(i*2)*2,6*s+(i%2),z+Math.sin(i*2)*2);crown.scale.y=1.5}colliders.push({x,z,r:1.2});ring(2.2,0xbbabe9,worldGroup,x,.08,z)}
+function tree(x,z,p,biome){if(biome==='spirit'){spiritTree(x,z,p,.65);return}cyl(.15,.4,3,0x696b57,x,1.5,z);for(let i=0;i<3;i++)cyl(0,2.1-i*.35,2.8,biome==='snow'?0x9ab8ae:p.leaf,x,3+i*1.3,z,worldGroup,7);colliders.push({x,z,r:.6})}
+function lantern(x,z,color){cyl(.08,.13,2.5,0x525c55,x,1.25,z);let m=box(.65,.85,.65,new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.4}),x,2.6,z);box(.95,.12,.95,0x5c6560,x,3.08,z)}
+function createPerson(kind){
+ let group=new THREE.Group(),skin=kind==='korra'?0xbb8a69:kind==='aang'?0xe5b889:kind==='katara'?0xbc947c:0xc6a383;
+ let isEnemy=kind==='enemy'||kind==='boss',isKorra=kind==='korra',tunic=isEnemy?0x754a49:isKorra?0x7fc6d3:kind==='aang'?0xe8ad4c:kind==='katara'?0x698fae:0xb9a891;
+ let body=new THREE.Group();group.add(body);let torso=cyl(.36,.44,.88,tunic,0,1.27,0,body);
+ box(.78,.16,.51,isEnemy?0x353f49:0x624f43,0,.94,0,body);
+ let head=ball(.31,skin,0,2,0,body);head.scale.y=.36;
+ // Face looks toward positive Z.
+ for(let x of [-.12,.12])box(.065,.045,.025,0x344452,x,2.05,.285,body);
+ if(kind==='aang'){box(.105,.23,.02,0x83dae9,0,2.2,.275,body);let arrow=mesh(new THREE.ConeGeometry(.10,.14,3),0x83dae9,0,2.04,.305,body);arrow.rotation.z=Math.PI;arrow.rotation.x=.04;box(.105,.03,.36,0x83dae9,0,2.35,0,body)}
+ else if(isKorra){let hair=ball(.315,0x28323a,0,2.15,-.04,body);hair.scale.y=.65;cyl(.11,.14,.55,0x25343d,0,1.93,-.33,body);ball(.16,0x25343d,0,1.6,-.36,body)}
+ else if(isEnemy){box(.56,.25,.16,0x414750,0,2.04,.23,body);cyl(.32,.32,.12,0x374650,0,2.31,0,body)}
+ else{ball(.32,0x3a3e3b,0,2.15,-.03,body).scale.y=.6}
+ const arms=[],legs=[];
+ for(let s of [-1,1]){let arm=new THREE.Group();arm.position.set(s*.47,1.65,0);body.add(arm);cyl(.12,.13,.48,tunic,0,-.18,0,arm);cyl(.10,.11,.40,skin,0,-.57,0,arm);ball(.12,skin,0,-.8,0,arm);arms.push(arm);
+ let leg=new THREE.Group();leg.position.set(s*.20,.88,0);body.add(leg);cyl(.16,.17,.65,isKorra?0x33546a:isEnemy?0x384651:0xc5823e,0,-.25,0,leg);box(.29,.24,.43,0x494a41,0,-.68,.07,leg);legs.push(leg)}
+ let shadow=new THREE.Mesh(new THREE.CircleGeometry(.57,24),new THREE.MeshBasicMaterial({color:0x142c34,transparent:true,opacity:.2,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;group.add(shadow);
+ let aura=ring(.9,0xd4fcff,group);aura.visible=false;return{group,body,arms,legs,aura,cast:0};
+}
+function showScreen(name){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===name));
+ mode=name;$('hud').style.display=name==='playing'?'block':'none';$('dialog').style.display='none';mouseFire=false;keys={};moveStick.x=moveStick.y=0;resetStick();
+ if(name==='menu'){$('continueBtn').disabled=!saved.avatar;$('bossHud').style.display='none'}
+}
+function selectAvatar(a){avatar=a;initAudio();renderBooks()}
+function renderBooks(){
+ $('bookEra').textContent=avatar==='aang'?'THE LAST AIRBENDER':'THE LEGEND OF KORRA';$('bookHeading').textContent='The journey of '+(avatar==='aang'?'Aang':'Korra');
+ $('bookGrid').innerHTML=campaign[avatar].map((b,i)=>`<button class="book-card" onclick="chooseBook(${i})" style="background:linear-gradient(150deg,${b.color}22,#102a34)">${completed[avatar+i]?'<span class="completed">✓ COMPLETE</span>':''}<span class="book-number">${b.original?'ORIGINAL EPILOGUE':'BOOK '+['I','II','III','IV'][i]}</span><div class="book-glyph" style="color:${b.color}">${b.glyph}</div><h3>${b.name}</h3><p>${b.chapters[0].location}<br>${b.chapters[2].title}</p><div class="choose">${completed[avatar+i]?'REPLAY BOOK':'OPEN BOOK'} →</div></button>`).join('');
+ showScreen('books');
+}
+function chooseBook(i){bookIndex=i;chapterIndex=0;score=0;loadChapter()}
+function chapter(){return campaign[avatar][bookIndex].chapters[chapterIndex]}
+function saveGame(){saved={avatar,bookIndex,chapterIndex,score};try{localStorage.setItem('twoErasSave',JSON.stringify(saved));localStorage.setItem('twoErasComplete',JSON.stringify(completed))}catch(e){}}
+function continueGame(){if(!saved.avatar){notify('No saved journey yet. Choose New journey.');showScreen('selection');return}avatar=saved.avatar;bookIndex=saved.bookIndex||0;chapterIndex=saved.chapterIndex||0;score=saved.score||0;initAudio();loadChapter()}
+function loadChapter(){
+ let c=chapter(),b=campaign[avatar][bookIndex];buildWorld(c.biome);saveGame();hp=100;chi=100;charge=0;avatarTime=0;castCooldown=0;dodgeCooldown=0;dodgeTime=0;jumpY=0;jumpV=0;questStep=0;sealCount=0;allySpoken=false;bossSpawned=false;bossDefeated=false;dead=false;elapsed=0;chapterScore=score;camYaw=0;camPitch=.5;element=avatar==='aang'?0:1;
+ $('introBook').textContent=(b.original?'Original epilogue':'Book '+['I','II','III','IV'][bookIndex]+': '+b.name)+' · Chapter '+(chapterIndex+1)+' / 3';
+ $('introTitle').textContent=c.title;$('introText').textContent=c.intro;$('introLocation').textContent='◇ '+c.location.toUpperCase();
+ $('playerName').textContent=avatar.toUpperCase();$('portrait').textContent=avatar==='aang'?'A':'K';
+ $('locationLabel').textContent=c.location;$('questBook').textContent=b.name.toUpperCase()+' / '+c.title.toUpperCase();
+ $('bossHud').style.display='none';updateElements();updateQuest();showScreen('intro');
+}
+function beginChapter(){initAudio();showScreen('playing');notify('Find '+chapter().ally+' · Follow the golden marker');updateHUD()}
+function updateElements(){$('elements').innerHTML=elementNames.map((n,i)=>`<button class="element ${element===i?'active':''}" onclick="setElement(${i})" aria-label="${n}"><span class="key">${i+1}</span><span class="glyph" style="color:#${elementColors[i].toString(16)}">${glyphs[i]}</span><small>${n.toUpperCase()}</small></button>`).join('')}
+function setElement(i){if(element!==i&&typeof tutorialEvent==='function')tutorialEvent('element');element=i;updateElements();tone(250+i*90,.08,'sine',.04)}
+function updateQuest(){
+ let c=chapter();
+ $('questTitle').textContent=questStep===0?'A familiar voice':questStep===1?'Secure the way':questStep===2?'The confrontation':'The path forward';
+ $('questDesc').textContent=questStep===0?'Speak with '+c.ally+' at the golden marker.':questStep===1?'Defeat the guards, then recover the three glowing balance seals.':questStep===2?'Face '+c.boss+'. Dodge the red warnings and use all four elements.':'Enter the spirit gate to complete this chapter.';
+ $('questCount').textContent=questStep===1?sealCount+' / 3 seals recovered':questStep===2?'⚔ '+c.boss:questStep===3?'◇ Return to the center path':'◇ Follow the golden marker';
+}
+function notify(text){$('toast').textContent=text;$('toast').classList.add('show');toastTimer=3.2}
+function talk(name,text,cb){mode='dialog';mouseFire=false;$('dialog').style.display='block';$('dialogName').textContent=name;$('dialogText').textContent=text;dialogCallback=cb;$('interactPrompt').style.display='none'}
+function closeDialog(){$('dialog').style.display='none';mode='playing';let cb=dialogCallback;dialogCallback=null;if(cb)cb()}
+function distance2(a,x,z){return Math.hypot(a.position.x-x,a.position.z-z)}
+function nearby(){
+ if(questStep===0&&distance2(player,ally.position.x,ally.position.z)<3.6)return{type:'ally',label:'Speak with '+chapter().ally};
+ if(questStep===1){for(let s of seals)if(!s.taken&&distance2(player,s.x,s.z)<3.2){let guarded=enemies.some(e=>e.hp>0&&Math.hypot(e.group.position.x-s.x,e.group.position.z-s.z)<10);return{type:guarded?'guarded':'seal',s,label:guarded?'Defeat the nearby guards':'Recover balance seal'}}}
+ if(questStep===3&&distance2(player,0,-31)<4)return{type:'portal',label:'Continue your journey'};
+ return null;
+}
+function interact(){
+ if(mode!=='playing')return;let n=nearby();if(!n)return;
+ if(n.type==='ally'){tone(420,.3,'sine',.06);talk(chapter().ally,chapter().talk,()=>{questStep=1;allySpoken=true;allyMarker.visible=false;for(let s of seals){spawnEnemy(s.x-3,s.z+1,false);spawnEnemy(s.x+3,s.z-2,false);s.spawned=true}updateQuest();notify('Three seals mark a safe path. Defeat their guards.');})}
+ if(n.type==='guarded')notify('Clear the guards before recovering this seal.');
+ if(n.type==='seal'){let s=n.s;s.taken=true;s.group.visible=false;sealCount++;score+=150;charge=Math.min(100,charge+18);hp=Math.min(100,hp+24);chi=100;burst(new THREE.Vector3(s.x,1.5,s.z),0xd8ecac,28);tone(620,.4,'sine',.1);notify('Balance seal recovered · +150 balance · Health restored');if(sealCount===3){questStep=2;spawnBoss();notify(chapter().boss+' awaits at the far end of the path.')}updateQuest()}
+ if(n.type==='portal')finishChapter();
+}
+function spawnEnemy(x,z,boss){
+ let rig=createPerson(boss?'boss':'enemy'),g=rig.group;g.position.set(x,0,z);if(boss)g.scale.setScalar(1.3);worldGroup.add(g);
+ let max=boss?310:48;let health=new THREE.Group();g.add(health);health.position.y=boss?3.1:2.7;
+ let back=new THREE.Mesh(new THREE.PlaneGeometry(1,.08),new THREE.MeshBasicMaterial({color:0x253f48}));health.add(back);let bar=new THREE.Mesh(new THREE.PlaneGeometry(.96,.055),new THREE.MeshBasicMaterial({color:boss?0xf2b68e:0xf5d6a0}));bar.position.z=.01;health.add(bar);
+ let e={group:g,rig,hp:max,max,boss,cooldown:1+Math.random()*2,stun:0,health,bar,phase:Math.random()*6,attack:0};enemies.push(e);return e;
+}
+function spawnBoss(){bossSpawned=true;spawnEnemy(0,-31,true);$('bossName').textContent=chapter().boss;$('bossHud').style.display='block';burst(new THREE.Vector3(0,2,-31),0xf5b489,36);tone(110,.6,'sawtooth',.05)}
+function targetEnemy(){let best=null,min=29;for(let e of enemies){if(e.hp<=0)continue;let d=player.position.distanceTo(e.group.position);if(d<min){min=d;best=e}}return best}
+function bend(){
+ if(mode!=='playing'||castCooldown>0||dead)return;let costs=[7,10,18,9],cd=[.29,.4,.76,.29];if(chi<costs[element]&&avatarTime<=0){notify('Let your chi recover. Keep moving.');castCooldown=.5;return}
+ let target=targetEnemy();currentTarget=target;let dir;
+ if(target)dir=target.group.position.clone().add(new THREE.Vector3(0,1.25,0)).sub(player.position.clone().add(new THREE.Vector3(0,1.25+jumpY,0))).normalize();
+ else dir=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw));
+ player.rotation.y=Math.atan2(dir.x,dir.z);chi=Math.max(0,chi-costs[element]*(avatarTime>0?.3:1));castCooldown=cd[element]*(avatarTime>0?.55:1);playerRig.cast=.27;
+ let color=elementColors[element],g=new THREE.Group(),r=element===2?.48:.25;
+ let orb=ball(r,new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1,roughness:.3}),0,0,0,g);
+ if(element===0||element===1){let torus=new THREE.Mesh(new THREE.TorusGeometry(.4,.065,6,16),new THREE.MeshBasicMaterial({color}));g.add(torus)}
+ g.position.copy(player.position).add(new THREE.Vector3(dir.x*.8,1.3+jumpY,dir.z*.8));worldGroup.add(g);
+ shots.push({group:g,vel:dir.multiplyScalar(element===2?18:29),life:2,enemy:false,element,damage:[17,22,43,26][element]*(avatarTime>0?1.8:1),radius:r});
+ if(typeof tutorialEvent==='function')tutorialEvent('bend');
+ tone([650,390,120,210][element],.12,element===3?'sawtooth':element===2?'triangle':'sine',.045);burst(g.position,color,3,.5);
+}
+function hurtEnemy(e,damage,el,origin){
+ if(e.hp<=0)return;e.hp-=damage;e.bar.scale.x=Math.max(0,e.hp/e.max);e.stun=el===1?1.5:el===0?.5:.12;
+ if(el===0){let d=e.group.position.clone().sub(player.position).normalize();e.group.position.addScaledVector(d,e.boss?.5:2.6)}
+ burst(e.group.position.clone().add(new THREE.Vector3(0,1.4,0)),elementColors[el],el===2?18:10);charge=Math.min(100,charge+damage*.22);shake=Math.max(shake,el===2?.13:.05);
+ if(e.boss)$('bossBar').style.width=Math.max(0,e.hp/e.max*100)+'%';
+ if(e.hp<=0){worldGroup.remove(e.group);score+=e.boss?700:100;charge=Math.min(100,charge+9);tone(e.boss?180:320,.2,'triangle',.06);if(e.boss){bossDefeated=true;questStep=3;$('bossHud').style.display='none';makePortal();updateQuest();notify('The way is clear. Enter the spirit gate.')}else if(enemies.filter(x=>x.hp>0&&!x.boss).length===0)notify('The guards have fallen. Recover the remaining seals.')}
+}
+function makePortal(){portal=new THREE.Group();portal.position.set(0,2.7,-31);worldGroup.add(portal);let m=new THREE.Mesh(new THREE.TorusGeometry(2.3,.13,10,64),new THREE.MeshBasicMaterial({color:0xb0eee7}));portal.add(m);let disc=new THREE.Mesh(new THREE.CircleGeometry(2.2,48),new THREE.MeshBasicMaterial({color:0x86d4da,transparent:true,opacity:.23,side:THREE.DoubleSide,depthWrite:false}));portal.add(disc);ring(3.2,0xc9ecca,worldGroup,0,.1,-31)}
+function hurtPlayer(dmg){
+ if(dodgeTime>0||dead||mode!=='playing')return;if(typeof bond!=='undefined'&&bond==='heal')dmg*=.8;hp=Math.max(0,hp-dmg*(avatarTime>0?.45:1));shake=reducedShake?.06:.25;$('damageFlash').style.opacity='.6';setTimeout(()=>$('damageFlash').style.opacity='0',150);tone(85,.14,'sawtooth',.055);if(hp<=0)gameOver();
+}
+function jump(){if(mode==='playing'&&jumpY<=.01){jumpV=7;tone(330,.1,'sine',.025);if(typeof tutorialEvent==='function')tutorialEvent('jump')}}
+function dodge(){
+ if(mode!=='playing'||dodgeCooldown>0)return;dodgeTime=.42;dodgeCooldown=1.1;let d=getMove();if(d.lengthSq()<.01)d.set(-Math.sin(camYaw),0,-Math.cos(camYaw));velocity.copy(d).normalize().multiplyScalar(19);burst(player.position.clone().add(new THREE.Vector3(0,.5,0)),elementColors[element],13,.8);tone(480,.12,'sine',.04);if(typeof tutorialEvent==='function')tutorialEvent('dodge')
+}
+function avatarState(){if(mode!=='playing')return;if(charge<100){notify('Avatar State requires full charge · Build it through combat.');return}charge=0;avatarTime=8;hp=Math.min(100,hp+25);chi=100;burst(player.position.clone().add(new THREE.Vector3(0,1,0)),0xe1ffff,45,2);notify('AVATAR STATE · All elements empowered');tone(150,.8,'sine',.12)}
+function burst(pos,color,count=12,power=1){
+ if(!particleMats[color])particleMats[color]=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.85,depthWrite:false});
+ for(let i=0;i<count;i++){if(particles.length>300)break;let m=new THREE.Mesh(sphereGeo,particleMats[color]);m.position.copy(pos);let size=.06+Math.random()*.10;m.scale.setScalar(size);worldGroup.add(m);particles.push({mesh:m,vel:new THREE.Vector3((Math.random()-.5)*7,Math.random()*5,(Math.random()-.5)*7).multiplyScalar(power),life:.4+Math.random()*.5,max:1,size})}
+}
+function enemyShot(e,dir,speed=11){
+ let color=chapter().biome==='spirit'?0xcfa0fc:0xffa37c,g=ball(e.boss?.32:.2,new THREE.MeshBasicMaterial({color}),e.group.position.x,1.3,e.group.position.z);
+ shots.push({group:g,vel:dir.clone().multiplyScalar(speed),life:4,enemy:true,damage:e.boss?17:10,radius:.35});
+}
+function warnAttack(e){
+ let g=new THREE.Mesh(new THREE.RingGeometry(.1,e.boss?3.3:1.8,32),new THREE.MeshBasicMaterial({color:0xf07962,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));g.rotation.x=-Math.PI/2;g.position.set(player.position.x,.14,player.position.z);worldGroup.add(g);warnings.push({mesh:g,time:e.boss?.95:.85,radius:e.boss?3.3:1.8,damage:e.boss?23:13,e});
+}
+function getMove(){
+ let x=(downKey('right')?1:0)-(downKey('left')?1:0)+moveStick.x;
+ let z=(downKey('forward')?1:0)-(downKey('back')?1:0)-moveStick.y;
+ let v=new THREE.Vector3(x*Math.cos(camYaw)-z*Math.sin(camYaw),0,-x*Math.sin(camYaw)-z*Math.cos(camYaw));if(v.length()>1)v.normalize();return v;
+}
+function validPosition(x,z){
+ if(Math.abs(x)>57||Math.abs(z)>55||x<-31&&x>-47&&Math.abs(z-17)>3.8)return false;
+ for(let c of colliders)if(Math.hypot(x-c.x,z-c.z)<c.r+.4)return false;
+ return true;
+}
+function moveCharacter(v,dt){
+ let nx=player.position.x+v.x*dt,nz=player.position.z+v.z*dt;
+ if(validPosition(nx,player.position.z))player.position.x=nx;
+ if(validPosition(player.position.x,nz))player.position.z=nz;
+}
+function updateGame(dt){
+ /* Arrow keys (or rebound keys) steer the camera and turn the Avatar to match the view. Every change is multiplied by dt, so the rate does not depend on frame rate. */
+ let sens=Math.max(.3,Math.min(2,Number(sensitivity)||1));
+ let turn=(downKey('turnLeft')?1:0)-(downKey('turnRight')?1:0);
+ if(turn){camYaw+=turn*2.0*sens*dt;player.rotation.y=Math.atan2(-Math.sin(camYaw),-Math.cos(camYaw));if(typeof tutorialTurned==='function')tutorialTurned(Math.abs(turn)*2.0*sens*dt)}
+ let tilt=(downKey('tiltUp')?1:0)-(downKey('tiltDown')?1:0);
+ if(tilt)camPitch=THREE.MathUtils.clamp(camPitch+tilt*1.0*sens*dt,.1,1.3);
+ elapsed+=dt;chi=Math.min(100,chi+dt*(avatarTime>0?30:13));castCooldown=Math.max(0,castCooldown-dt);dodgeCooldown=Math.max(0,dodgeCooldown-dt);dodgeTime=Math.max(0,dodgeTime-dt);avatarTime=Math.max(0,avatarTime-dt);
+ if(mouseFire||downKey('bend'))bend();
+ let movement=getMove(),moving=movement.lengthSq()>.01;
+ if(dodgeTime>0)moveCharacter(velocity,dt);else{moveCharacter(movement.clone().multiplyScalar(7.2),dt);if(moving&&playerRig.cast<=0)player.rotation.y=Math.atan2(movement.x,movement.z)}
+ if(typeof tutorialMoved==='function')tutorialMoved();
+ jumpV-=dt*18;jumpY+=jumpV*dt;if(jumpY<0){jumpY=0;jumpV=0}
+ animTime+=dt*(moving?11:2);playerRig.body.position.y=jumpY+(moving?Math.sin(animTime*2)*.045:Math.sin(animTime)*.025);
+ for(let i=0;i<2;i++){playerRig.legs[i].rotation.x=moving?Math.sin(animTime+i*Math.PI)*.62:0;playerRig.arms[i].rotation.x=moving?-Math.sin(animTime+i*Math.PI)*.45:0}
+ playerRig.cast=Math.max(0,playerRig.cast-dt);if(playerRig.cast>0){playerRig.arms[1].rotation.x=-1.45;playerRig.arms[0].rotation.x=-.65}
+ playerRig.aura.visible=avatarTime>0;if(avatarTime>0){playerRig.aura.rotation.z+=dt*2;if(Math.random()<.5)burst(player.position.clone().add(new THREE.Vector3((Math.random()-.5)*2,1.2,Math.random()-.5)),elementColors[Math.floor(Math.random()*4)],1,.3)}
+ for(let s of seals){s.crystal.rotation.y+=dt;s.crystal.position.y=1.8+Math.sin(worldTime*2+s.x)*.18}
+ for(let e of enemies){
+  if(e.hp<=0)continue;e.health.quaternion.copy(camera.quaternion);e.stun=Math.max(0,e.stun-dt);e.cooldown-=dt;let d=e.group.position.distanceTo(player.position);
+  if(d>29||questStep===0)continue;
+  let dir=player.position.clone().sub(e.group.position);dir.y=0;dir.normalize();e.group.rotation.y=Math.atan2(dir.x,dir.z);
+  if(e.stun<=0){
+   let speed=e.boss?2.8:2.5;
+   if(d>(e.boss?7:4.5)){let next=e.group.position.clone().addScaledVector(dir,speed*dt);if(validPosition(next.x,next.z))e.group.position.copy(next)}
+   e.rig.legs[0].rotation.x=Math.sin(worldTime*7+e.phase)*.4;e.rig.legs[1].rotation.x=-Math.sin(worldTime*7+e.phase)*.4;
+   if(e.cooldown<=0){e.cooldown=e.boss?1.6:2.8+Math.random()*1.2;if(Math.random()<.45||d<4)warnAttack(e);else{let aim=player.position.clone().add(new THREE.Vector3(0,1+jumpY,0)).sub(e.group.position.clone().add(new THREE.Vector3(0,1.3,0))).normalize();enemyShot(e,aim,e.boss?13:10);if(e.boss)for(let a of [-.25,.25])enemyShot(e,aim.clone().applyAxisAngle(up,a),12)}}
+  }
+ }
+ for(let i=warnings.length-1;i>=0;i--){let w=warnings[i];w.time-=dt;w.mesh.material.opacity=.25+Math.sin(worldTime*22)*.12;if(w.time<=0){if(distance2(player,w.mesh.position.x,w.mesh.position.z)<w.radius&&jumpY<1)hurtPlayer(w.damage);burst(w.mesh.position,0xffad78,16,1.2);worldGroup.remove(w.mesh);w.mesh.geometry.dispose();w.mesh.material.dispose();warnings.splice(i,1)}}
+ for(let i=shots.length-1;i>=0;i--){
+  let s=shots[i];s.life-=dt;let old=s.group.position.clone();s.group.position.addScaledVector(s.vel,dt);s.group.rotation.x+=dt*6;s.group.rotation.z+=dt*4;let hit=false;
+  if(s.enemy){let p=player.position.clone().add(new THREE.Vector3(0,1.2+jumpY,0));if(segmentDistance(p,old,s.group.position)<.85){hurtPlayer(s.damage);hit=true}}
+  else for(let e of enemies){if(e.hp<=0)continue;let pos=e.group.position.clone().add(new THREE.Vector3(0,1.3,0));if(segmentDistance(pos,old,s.group.position)<(e.boss?1.3:1)+s.radius){hurtEnemy(e,s.damage,s.element,s.group.position);if(s.element===2)for(let other of enemies)if(other!==e&&other.hp>0&&other.group.position.distanceTo(e.group.position)<3.6)hurtEnemy(other,s.damage*.65,2,s.group.position);hit=true;break}}
+  if(Math.random()<.3&&!s.enemy)burst(s.group.position,elementColors[s.element],1,.2);
+  if(hit||s.life<=0||s.group.position.y<0){worldGroup.remove(s.group);shots.splice(i,1)}
+ }
+ if(portal){portal.children[0].rotation.z+=dt*.3;portal.children[1].material.opacity=.25+Math.sin(worldTime*2)*.1}
+ if(allyMarker&&allyMarker.visible&&allyMarker.userData.gem){allyMarker.userData.gem.rotation.y+=dt*2.2;allyMarker.userData.gem.position.y=4.9+Math.sin(worldTime*2.6)*.3}
+ let n=nearby();$('interactPrompt').style.display=n?'block':'none';if(n)$('interactPrompt').innerHTML='<b>'+(matchMedia('(pointer:coarse)').matches?'TAP':'E')+'</b>'+n.label;
+ updateHUD();drawMap();
+}
+function segmentDistance(p,a,b){const ab=b.clone().sub(a);let t=THREE.MathUtils.clamp(p.clone().sub(a).dot(ab)/(ab.lengthSq()||1),0,1);return p.distanceTo(a.clone().addScaledVector(ab,t))}
+function updateHUD(){
+ $('hpText').textContent=Math.ceil(hp)+' / 100';$('hpBar').style.width=hp+'%';$('chiBar').style.width=chi+'%';$('scoreText').textContent=score.toLocaleString();$('stateBar').style.width=(avatarTime>0?avatarTime/8*100:charge)+'%';$('stateLabel').textContent=avatarTime>0?'AVATAR STATE · '+avatarTime.toFixed(1)+'s':charge>=100?'R · AVATAR STATE READY':'R · AVATAR STATE · '+Math.floor(charge)+'%';
+}
+function drawMap(){
+ const ctx=$('minimap').getContext('2d'),s=1.55;ctx.clearRect(0,0,200,200);ctx.fillStyle='#0c2933';ctx.fillRect(0,0,200,200);ctx.save();ctx.translate(100,100);
+ ctx.strokeStyle='#a0c8cb20';for(let i=25;i<150;i+=25){ctx.beginPath();ctx.arc(0,0,i,0,7);ctx.stroke()}
+ function dot(x,z,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc((x-player.position.x)*s,(z-player.position.z)*s,r,0,7);ctx.fill()}
+ ctx.fillStyle='#83b1b51c';ctx.fillRect((-4-player.position.x)*s,(-48-player.position.z)*s,8*s,90*s);
+ if(questStep===0)dot(1.8,16,'#f1d18c',5);
+ if(questStep===1)for(let seal of seals)if(!seal.taken)dot(seal.x,seal.z,'#a2eee6',4);
+ for(let e of enemies)if(e.hp>0)dot(e.group.position.x,e.group.position.z,e.boss?'#f6bc7f':'#ec8d7e',e.boss?5:2.5);
+ if(portal)dot(0,-31,'#d7f3c1',5);
+ ctx.rotate(-player.rotation.y);ctx.fillStyle='#fff1ce';ctx.beginPath();ctx.moveTo(0,8);ctx.lineTo(-4,-5);ctx.lineTo(4,-5);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle='#d9d4b4';ctx.font='11px Inter';ctx.fillText('N',96,16);
+}
+function finishChapter(){
+ score+=300;let c=chapter();if(chapterIndex===2)completed[avatar+bookIndex]=true;saveGame();
+ $('resultEyebrow').textContent=chapterIndex===2?'Book complete':'Chapter complete';$('resultTitle').textContent=c.title;$('resultText').textContent=c.outro;$('resultScore').textContent='+'+(score-chapterScore);$('resultTime').textContent=formatTime(elapsed);$('resultNext').textContent=chapterIndex<2?'Next chapter →':bookIndex<3?'Next book →':'Return to books';$('resultNext').onclick=nextChapter;showScreen('result');tone(520,.6,'sine',.08);
+}
+function nextChapter(){if(chapterIndex<2)chapterIndex++;else if(bookIndex<3){bookIndex++;chapterIndex=0}else{renderBooks();return}loadChapter()}
+function formatTime(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function gameOver(){dead=true;$('resultEyebrow').textContent='Even an Avatar must rise again';$('resultTitle').textContent='Find your balance';$('resultText').textContent='A moment lost is not a journey ended. Return to the chapter checkpoint, use water to slow your foes, and dodge or jump before their warning circles erupt.';$('resultJournal').textContent='No journal pages were lost. Retry from the chapter start; a short rest before the confrontation restores health.';$('resultScore').textContent=score-chapterScore;$('resultTime').textContent=formatTime(elapsed);$('resultNext').textContent='Retry chapter';$('resultNext').onclick=()=>{score=chapterScore;loadChapter()};showScreen('result')}
+function togglePause(){if(mode==='playing'){saveGame();showScreen('pause')}else if(mode==='pause')resumeGame()}
+function resumeGame(){showScreen('playing')}
+function returnToMenu(){saveGame();showScreen('menu')}
+function openSettings(){previousSettings=mode;if(mode==='playing')saveGame();showScreen('settings')}
+function closeSettings(){showScreen(previousSettings==='playing'?'pause':previousSettings)}
+function openExtras(){showScreen('extras')}
+function toggleSound(){soundEnabled=!soundEnabled;$('soundSetting').textContent=soundEnabled?'ON':'OFF';if(ambientGain)ambientGain.gain.setTargetAtTime(soundEnabled?.018:0,audioCtx.currentTime,.2);if(soundEnabled)initAudio()}
+function toggleQuality(){highQuality=!highQuality;renderer.setPixelRatio(highQuality?Math.min(devicePixelRatio,1.7):1);renderer.shadowMap.enabled=highQuality;$('qualitySetting').textContent=highQuality?'HIGH':'LOW'}
+function initAudio(){
+ try{if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();ambientGain=audioCtx.createGain();ambientGain.gain.value=soundEnabled?.018:0;ambientGain.connect(audioCtx.destination);[110,164.81,220,293.66].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.4/(i+1);o.connect(g);g.connect(ambientGain);o.start();let l=audioCtx.createOscillator(),lg=audioCtx.createGain();l.frequency.value=.06+i*.018;lg.gain.value=.12;l.connect(lg);lg.connect(g.gain);l.start()})}if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}
+}
+function tone(f,d,type='sine',v=.05){if(!soundEnabled||!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(30,f*.65),audioCtx.currentTime+d);g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}
+function loop(time){
+ requestAnimationFrame(loop);let dt=Math.min((time-lastTime)/1000,.04)||.016;lastTime=time;worldTime+=dt;
+ if(mode==='playing')updateGame(dt);
+ for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.mesh.position.addScaledVector(p.vel,dt);p.vel.y-=dt*3;p.mesh.scale.setScalar(Math.max(.001,p.size*p.life));if(p.life<=0){worldGroup.remove(p.mesh);particles.splice(i,1)}}
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show')}
+ if(worldGroup){for(let m of worldGroup.children)if(m.userData.ambient){m.position.y+=Math.sin(worldTime+m.userData.phase)*dt*.12;m.position.x+=dt*.08}}
+ if(player){
+  if(['menu','selection','books','extras','settings'].includes(mode)&&previousSettings!=='pause'&&mode!=='settings'){
+   let a=worldTime*.035;camera.position.set(26+Math.sin(a)*7,12,36+Math.cos(a)*4);camera.lookAt(0,3,-8);camInitialized=false;
+  }else if(mode==='intro'){camera.position.lerp(new THREE.Vector3(9,5,32),dt*2);camera.lookAt(0,1.7,17);camInitialized=false}
+  else updateCamera(dt);
+ }
+ renderer.render(scene,camera);
+}
+const camRay=new THREE.Raycaster();
+function updateCamera(dt){
+ let distance=11.7,cy=3.5+camPitch*7;
+ /* Pull the camera in when a building or wall would sit between it and the Avatar. */
+ camProbe-=dt;
+ if(camProbe<=0){
+  camProbe=.12;let head=player.position.clone().add(new THREE.Vector3(0,1.65,0));
+  camRay.set(head,new THREE.Vector3(Math.sin(camYaw),0,Math.cos(camYaw)).normalize());camRay.far=distance+.8;
+  let d=distance;
+  for(let h of camRay.intersectObjects(worldGroup.children,true)){
+   let m=h.object.material;
+   if(!m||m.transparent||m.opacity<.9)continue;
+   let o=h.object,skip=false;
+   while(o){if(o===player||o===ally||o===portal){skip=true;break}o=o.parent}
+   if(!skip)for(let e of enemies){let x=h.object;while(x){if(x===e.group){skip=true;break}x=x.parent}if(skip)break}
+   if(skip)continue;
+   if(h.distance<d){d=Math.max(2.9,h.distance-.55);break}
+  }
+  camTargetDist=d;
+ }
+ camDist+=(camTargetDist-camDist)*(1-Math.exp(-dt*9));
+ cy*=(.5+.5*camDist/distance);
+ let pos=player.position.clone().add(new THREE.Vector3(Math.sin(camYaw)*camDist,cy,Math.cos(camYaw)*camDist));
+ if(!camInitialized){camera.position.copy(pos);camInitialized=true}else camera.position.lerp(pos,1-Math.exp(-dt*7));
+ if(shake>0){let sh=shake*(reducedShake?.25:1);camera.position.x+=(Math.random()-.5)*sh;camera.position.y+=(Math.random()-.5)*sh;shake=Math.max(0,shake-dt)}
+ camera.lookAt(player.position.x,1.6+jumpY*.3,player.position.z);
+}
+function resetStick(){$('stick').style.transform='translate(0,0)'}
+window.addEventListener('resize',()=>{if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+window.addEventListener('keydown',e=>{
+ if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'){if(rebindAction){cancelRebind();return}if(mode==='dialog')closeDialog();else if(mode==='settings')closeSettings();else togglePause();return}
+ if(mode!=='playing'||rebindAction)return;keys[e.code]=true;if(e.repeat)return;
+ if(/^Digit[1-4]$/.test(e.code))setElement(Number(e.code.slice(-1))-1);
+ /* Actions use the current keymap so every binding stays in sync with the settings screen. */
+ if(actionMatches('interact',e.code))interact();if(actionMatches('jump',e.code))jump();if(actionMatches('dodge',e.code))dodge();if(actionMatches('avatar',e.code))avatarState();
+});
+window.addEventListener('keyup',e=>keys[e.code]=false);
+window.addEventListener('blur',()=>{keys={};mouseFire=false;moveStick.x=moveStick.y=0;resetStick();if(mode==='playing')togglePause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')togglePause()});
+$('world').addEventListener('contextmenu',e=>e.preventDefault());
+$('world').style.touchAction='none';
+$('world').addEventListener('pointerdown',e=>{if(mode!=='playing')return;initAudio();if(e.pointerType==='touch'||e.button===2){dragging=true;dragX=e.clientX;dragY=e.clientY;$('world').setPointerCapture(e.pointerId)}else if(e.button===0){mouseFire=true;bend()}});
+$('world').addEventListener('pointermove',e=>{if(!dragging)return;sensitivity=+$('sensitivity').value;camYaw-=(e.clientX-dragX)*.006*sensitivity;camPitch=THREE.MathUtils.clamp(camPitch+(e.clientY-dragY)*.003*sensitivity,.1,1.3);dragX=e.clientX;dragY=e.clientY});
+window.addEventListener('pointerup',()=>{dragging=false;mouseFire=false});
+$('castTouch').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();mouseFire=true;bend()});
+$('castTouch').addEventListener('pointerup',()=>mouseFire=false);
+$('castTouch').addEventListener('pointercancel',()=>mouseFire=false);
+let joyId=null;
+$('joystick').addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;$('joystick').setPointerCapture(e.pointerId);joy(e)});
+$('joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyId)joy(e)});
+function joy(e){let r=$('joystick').getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,len=Math.hypot(dx,dy),max=r.width*.33;if(len>max){dx*=max/len;dy*=max/len}moveStick.x=dx/max;moveStick.y=dy/max;$('stick').style.transform=`translate(${dx}px,${dy}px)`}
+function stopJoy(){joyId=null;moveStick.x=moveStick.y=0;resetStick()}
+$('joystick').addEventListener('pointerup',stopJoy);$('joystick').addEventListener('pointercancel',stopJoy);
+window.addEventListener('pointercancel',()=>{mouseFire=false;dragging=false});
+try{init()}catch(e){$('loading').innerHTML='<div style="font-size:25px">A connection to the spirit world was lost.</div><p style="font:13px Inter;text-align:center;max-width:420px;line-height:1.8">This adventure requires WebGL and the Three.js library. Please check your connection and enable hardware acceleration, then reload.</p><button class="primary" onclick="location.reload()">Try again</button>';console.error(e)}
+</script>
+<script src="story-aang.js?v=9"></script>
+<script src="story-korra.js?v=9"></script>
+<script src="characters.js?v=9"></script>
+<script src="character-models.js?v=9"></script>
+<script src="story-arcs.js?v=1"></script>
+<script src="systems-core.js?v=14"></script>
+<script src="systems-mission.js?v=20"></script>
+<script src="codex.js?v=11"></script>
+<script src="experience.js?v=2"></script>
+</body>
+</html>
